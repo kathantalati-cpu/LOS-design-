@@ -1,0 +1,205 @@
+﻿<div class="lg:col-span-8 flex flex-col gap-6">
+                <!-- Live Money Journey -->
+                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Live Money Journey</h2>
+                            <p class="text-secondary font-body-md">Track your loan as it moves securely to your bank
+                                account</p>
+                        </div>
+                        <span
+                            class="flex items-center gap-1.5 text-on-tertiary text-sm font-medium bg-tertiary px-3 py-1 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-surface-container-lowest animate-pulse-ring"></span> Live Tracking
+                        </span>
+                    </div>
+                    <!-- Stepper -->
+                    <div class="relative py-8 overflow-x-auto pb-12 hide-scrollbar">
+                        <div class="flex items-center justify-between min-w-[700px] relative px-4">
+                            <!-- Connector Lines -->
+                            <div
+                                class="absolute top-1/2 left-10 right-10 h-0.5 -translate-y-1/2 bg-surface-variant z-0">
+                                <!-- Progress Bar -->
+                                <div class="absolute top-0 left-0 h-full bg-tertiary transition-all duration-1000 ease-in-out"
+                                    style="width: 55%;"></div>
+                            </div>
+                            <!-- Step 1: Disbursed (Completed) -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-lowest border-2 border-tertiary flex items-center justify-center shadow-sm relative">
+                                    <span class="material-symbols-outlined text-tertiary">account_balance</span>
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-5 h-5 bg-tertiary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+                                        <span
+                                            class="material-symbols-outlined text-on-primary text-[12px] font-bold">check</span>
+                                    </div>
+                                </div>
+                                <div class="absolute top-16 text-center w-32 -ml-10">
+                                    <p class="font-label-md text-on-surface font-bold">Del Capital</p>
+                                    <p class="text-[10px] text-secondary mt-0.5">Loan Disbursed</p>
+                                    <p class="text-[10px] text-tertiary font-medium">02:58 PM</p>
+                                </div>
+                            </div>
+                            <!-- Step 2: Security (Completed) -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-lowest border-2 border-tertiary flex items-center justify-center shadow-sm relative">
+                                    <span class="material-symbols-outlined text-tertiary">shield</span>
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-5 h-5 bg-tertiary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+                                        <span
+                                            class="material-symbols-outlined text-on-primary text-[12px] font-bold">check</span>
+                                    </div>
+                                </div>
+                                <div class="absolute top-16 text-center w-32 -ml-10">
+                                    <p class="font-label-md text-on-surface font-bold">Security &amp; Compliance</p>
+                                    <p class="text-[10px] text-secondary mt-0.5">Verified</p>
+                                    <p class="text-[10px] text-tertiary font-medium">02:59 PM</p>
+                                </div>
+                            </div>
+                            <!-- Step 3: RBI Settlement (Active/Processing) -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <!-- Glowing active state -->
+                                <div
+                                    class="absolute inset-0 bg-tertiary-fixed rounded-full animate-pulse-ring scale-150 opacity-50 z-0">
+                                </div>
+                                <div
+                                    class="w-16 h-16 rounded-full bg-surface-container-lowest border-4 border-tertiary flex items-center justify-center shadow-md relative z-10">
+                                    <span class="material-symbols-outlined text-tertiary text-3xl">language</span>
+                                </div>
+                                <div class="absolute top-20 text-center w-40 -ml-12 z-10">
+                                    <p class="font-label-md text-on-surface font-bold">RBI Settlement Network</p>
+                                    <p class="text-xs text-tertiary font-bold mt-1">Processing...</p>
+                                </div>
+                            </div>
+                            <!-- Step 4: Receiving Bank (Pending) -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-lowest border-2 border-surface-variant flex items-center justify-center bg-surface-container-lowest text-secondary">
+                                    <span class="material-symbols-outlined">account_balance</span>
+                                </div>
+                                <div class="absolute top-16 text-center w-32 -ml-10 opacity-70">
+                                    <p class="font-label-md text-on-surface font-bold">HDFC Bank</p>
+                                    <p class="text-[10px] text-secondary mt-0.5">Receiving</p>
+                                    <p class="text-[10px] text-secondary">Est. 03:43 PM</p>
+                                </div>
+                            </div>
+                            <!-- Step 5: User Account (Pending) -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-lowest border-2 border-surface-variant flex items-center justify-center text-secondary border-dashed">
+                                    <span class="material-symbols-outlined">person</span>
+                                </div>
+                                <div class="absolute top-16 text-center w-32 -ml-10 opacity-70">
+                                    <p class="font-label-md text-on-surface font-bold">Your Account</p>
+                                    <p class="text-[10px] text-secondary mt-0.5">XXXX 4587</p>
+                                    <p class="text-[10px] text-secondary">Est. 03:45 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Activity Timeline (Horizontal on large screens) -->
+                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Activity Timeline</h3>
+                        <button class="text-tertiary text-sm font-bold hover:underline">View All</button>
+                    </div>
+                    <!-- Simplified Horizontal Timeline for layout match -->
+                    <div class="relative py-4 overflow-x-auto hide-scrollbar">
+                        <div class="flex items-start min-w-[600px] relative">
+                            <!-- Connector line -->
+                            <div class="absolute top-4 left-4 right-4 h-0.5 bg-surface-variant z-0">
+                                <div class="absolute top-0 left-0 h-full bg-tertiary transition-all duration-1000 ease-in-out"
+                                    style="width: 75%;"></div>
+                            </div>
+                            <!-- Events -->
+                            <!-- 1 -->
+                            <div class="flex-1 relative z-10 flex flex-col">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center border-4 border-surface-container-lowest mb-3">
+                                    <span class="material-symbols-outlined text-on-primary text-[14px]">check</span>
+                                </div>
+                                <p class="text-[10px] text-secondary mb-1">02:50 PM</p>
+                                <p class="text-xs font-bold text-on-surface mb-1">Loan Approved</p>
+                                <p class="text-[10px] text-secondary max-w-[120px]">Your loan has been approved</p>
+                            </div>
+                            <!-- 2 -->
+                            <div class="flex-1 relative z-10 flex flex-col">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center border-4 border-surface-container-lowest mb-3">
+                                    <span class="material-symbols-outlined text-on-primary text-[14px]">check</span>
+                                </div>
+                                <p class="text-[10px] text-secondary mb-1">02:55 PM</p>
+                                <p class="text-xs font-bold text-on-surface mb-1">Documents Verified</p>
+                                <p class="text-[10px] text-secondary max-w-[120px]">All documents are verified</p>
+                            </div>
+                            <!-- 3 -->
+                            <div class="flex-1 relative z-10 flex flex-col">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center border-4 border-surface-container-lowest mb-3">
+                                    <span class="material-symbols-outlined text-on-primary text-[14px]">check</span>
+                                </div>
+                                <p class="text-[10px] text-secondary mb-1">02:59 PM</p>
+                                <p class="text-xs font-bold text-on-surface mb-1">Agreement Signed</p>
+                                <p class="text-[10px] text-secondary max-w-[120px]">Loan agreement signed digitally</p>
+                            </div>
+                            <!-- 4 Active -->
+                            <div class="flex-1 relative z-10 flex flex-col">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center border-4 border-surface-container-lowest mb-3 ring-4 ring-tertiary/20">
+                                    <div class="w-2.5 h-2.5 bg-surface-container-lowest rounded-full"></div>
+                                </div>
+                                <p class="text-[10px] text-secondary mb-1">03:02 PM</p>
+                                <p class="text-xs font-bold text-on-surface mb-1">Settlement Processing</p>
+                                <p class="text-[10px] text-secondary max-w-[120px]">Funds are being processed securely
+                                </p>
+                            </div>
+                            <!-- 5 Future -->
+                            <div class="flex-1 relative z-10 flex flex-col opacity-50">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-surface-container-lowest border-2 border-surface-variant mb-3 flex items-center justify-center">
+                                </div>
+                                <p class="text-[10px] text-secondary mb-1">Est. 03:45 PM</p>
+                                <p class="text-xs font-bold text-on-surface mb-1">Funds Credited</p>
+                                <p class="text-[10px] text-secondary max-w-[120px]">Amount will be credited to your
+                                    account</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- What Happens Next? -->
+                    <div class="mt-8 pt-6 border-t border-surface-variant">
+                        <h4 class="font-label-md text-on-surface font-bold mb-4">What Happens Next?</h4>
+                        <div class="flex items-center gap-4 overflow-x-auto pb-2 hide-scrollbar">
+                            <div
+                                class="flex items-center gap-2 flex-shrink-0 bg-surface-container-low px-3 py-2 rounded-lg">
+                                <span class="material-symbols-outlined text-secondary text-sm">account_balance</span>
+                                <span class="text-xs font-medium">Funds credited</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-secondary text-sm flex-shrink-0">arrow_forward</span>
+                            <div
+                                class="flex items-center gap-2 flex-shrink-0 bg-surface-container-low px-3 py-2 rounded-lg">
+                                <span class="material-symbols-outlined text-secondary text-sm">sms</span>
+                                <span class="text-xs font-medium">SMS Sent</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-secondary text-sm flex-shrink-0">arrow_forward</span>
+                            <div
+                                class="flex items-center gap-2 flex-shrink-0 bg-surface-container-low px-3 py-2 rounded-lg">
+                                <span class="material-symbols-outlined text-secondary text-sm">mail</span>
+                                <span class="text-xs font-medium">Email Receipt</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-secondary text-sm flex-shrink-0">arrow_forward</span>
+                            <div
+                                class="flex items-center gap-2 flex-shrink-0 bg-surface-container-low px-3 py-2 rounded-lg">
+                                <span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                                <span class="text-xs font-medium">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Transfer Control Center (Spans 4 cols on lg) -->
+            

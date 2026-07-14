@@ -1,0 +1,1171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Support - Del Capital</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "primary": "#BA0013",
+                        "primary-container": "#E31E24",
+                        "premium-navy": "#1B2A4A",
+                        "achievement-gold": "#C9A227",
+                        "achievement-gold-container": "#F5EBC7",
+                        "background": "#F7F5F0",
+                        "surface": "#F7F5F0",
+                        "surface-container-lowest": "#FFFFFF",
+                        "surface-container-low": "#EEE9E3",
+                        "surface-container": "#E5DED6",
+                        "surface-variant": "#DCE2F3",
+                        "on-background": "#151C27",
+                        "on-surface": "#151C27",
+                        "on-surface-variant": "#3D4A5C",
+                        "secondary": "#3D4A5C",
+                        "outline": "#A69B8D",
+                        "error": "#C4442B",
+                        "error-container": "#FFDAD6",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000A",
+                        "tertiary": "#006848",
+                        "tertiary-container": "#00845C",
+                        "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+                    spacing: { "stack-md": "1rem", "margin-mobile": "1rem", "stack-sm": "0.5rem", "gutter": "1.5rem", "container-max": "1440px", "stack-lg": "2rem" },
+                    fontFamily: { "headline-xl": ["Hanken Grotesk"], "headline-lg": ["Hanken Grotesk"], "body-lg": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"], "data-mono": ["Inter"], "headline-md": ["Hanken Grotesk"] },
+                    fontSize: {
+                        "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "data-mono": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* ============================================================
+           MOTION SYSTEM
+           Every rule below exists to answer one of three questions:
+           "is it loading", "did my input register", or "did it work".
+           Nothing here is decorative. Everything is wrapped so that
+           prefers-reduced-motion turns it into an instant state change,
+           never a missing state.
+           ============================================================ */
+
+        :root {
+            --dur-instant: 100ms;
+            --dur-fast: 180ms;
+            --dur-base: 260ms;
+            --dur-slow: 420ms;
+            --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-out: cubic-bezier(0, 0, 0.2, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .transition-all-smooth {
+            transition-property: all;
+            transition-timing-function: var(--ease-standard);
+            transition-duration: var(--dur-base);
+        }
+
+        /* ---- 1. Input acknowledgment: every clickable thing confirms
+           the click landed before anything else happens ---- */
+        .press-ack {
+            transition: transform var(--dur-instant) var(--ease-out),
+                box-shadow var(--dur-instant) var(--ease-out);
+        }
+
+        .press-ack:active {
+            transform: scale(0.97);
+        }
+
+        /* ---- 2. Skeleton loading â€” visible, not a spinner-forever void ---- */
+        .skeleton {
+            position: relative;
+            overflow: hidden;
+            background: var(--tw-colors-surface-variant, #dce2f3);
+            border-radius: 6px;
+        }
+
+        .skeleton::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.55),
+                    transparent);
+            animation: skeleton-sweep 1.4s var(--ease-standard) infinite;
+        }
+
+        @keyframes skeleton-sweep {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .skeleton-fade-out {
+            animation: skeleton-fade-out var(--dur-base) var(--ease-out) forwards;
+        }
+
+        @keyframes skeleton-fade-out {
+            to {
+                opacity: 0;
+            }
+        }
+
+        .content-fade-in {
+            opacity: 0;
+            animation: content-fade-in var(--dur-base) var(--ease-out) forwards;
+        }
+
+        @keyframes content-fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---- 3. Purposeful delay: a beat before a value commits, so
+           the number landing reads as "verified" not "guessed" ---- */
+        .value-settle {
+            animation: value-settle var(--dur-slow) var(--ease-out) both;
+        }
+
+        @keyframes value-settle {
+            from {
+                opacity: 0;
+                transform: translateY(3px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Progress bars fill on load â€” the fill is the confirmation
+           that the number above it is real, not a placeholder */
+        .bar-fill {
+            width: 0;
+            transition: width 900ms var(--ease-standard);
+        }
+
+        /* ---- 4. Confirmation animations that close the loop ---- */
+        .confirm-check-circle {
+            stroke-dasharray: 26;
+            stroke-dashoffset: 26;
+            animation: draw-check var(--dur-slow) var(--ease-out) forwards;
+        }
+
+        .confirm-check-mark {
+            stroke-dasharray: 12;
+            stroke-dashoffset: 12;
+            animation: draw-check var(--dur-fast) var(--ease-out) forwards;
+            animation-delay: var(--dur-slow);
+        }
+
+        @keyframes draw-check {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Toast: enters with intent, sits, exits without being asked twice */
+        #toast-root {
+            position: fixed;
+            bottom: 96px;
+            right: 32px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--tw-colors-inverse-surface, #2a313d);
+            color: var(--tw-colors-inverse-on-surface, #ebf1ff);
+            padding: 12px 16px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+            font-size: 14px;
+            max-width: 320px;
+            transform: translateY(12px) scale(0.96);
+            opacity: 0;
+            animation: toast-in var(--dur-base) var(--ease-spring) forwards;
+        }
+
+        .toast.toast-leaving {
+            animation: toast-out var(--dur-fast) var(--ease-standard) forwards;
+        }
+
+        @keyframes toast-in {
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes toast-out {
+            to {
+                transform: translateY(8px) scale(0.98);
+                opacity: 0;
+            }
+        }
+
+        /* Row-level "saved" flash for the payment table / KYC list â€”
+           closes the loop on an action without a modal interruption */
+        .row-confirmed {
+            animation: row-confirm 900ms var(--ease-standard);
+        }
+
+        @keyframes row-confirm {
+            0% {
+                background-color: rgba(0, 132, 92, 0.14);
+            }
+
+            100% {
+                background-color: transparent;
+            }
+        }
+
+        /* ---- Motion toggle: explicit escape hatch, not just a media query ---- */
+        body.motion-off *,
+        body.motion-off *::before,
+        body.motion-off *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+
+        body.motion-off .skeleton::after {
+            display: none;
+        }
+
+        body.motion-off .bar-fill {
+            transition: none;
+        }
+
+        /* System-level respect â€” the default even before anyone touches the toggle */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .skeleton::after {
+                display: none;
+            }
+        }
+
+        .motion-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--tw-colors-secondary, #3D4A5C);
+            background: var(--tw-colors-surface-container-lowest, #fff);
+            border: 1px solid var(--tw-colors-surface-variant, #dce2f3);
+            padding: 6px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .motion-toggle-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--tw-colors-tertiary, #006848);
+            transition: background var(--dur-fast) var(--ease-standard);
+        }
+
+        body.motion-off .motion-toggle-dot {
+            background: var(--tw-colors-outline, #A69B8D);
+        }
+
+        /* Timeline line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: -24px;
+            width: 2px;
+            background-color: var(--tw-colors-surface-variant);
+            z-index: 0;
+        }
+
+        .timeline-line:last-child::before {
+            display: none;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Tooltip styles */
+        .nav-item {
+            position: relative;
+        }
+
+        .sidebar-collapsed .nav-item:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 10px;
+            background-color: var(--tw-colors-inverse-surface);
+            color: var(--tw-colors-inverse-on-surface);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        /* Active nav item â€” glass morphism in the brand red.
+           The mark stays; the fill becomes frosted glass instead of a flat block. */
+        .nav-active {
+            background: rgba(186, 0, 19, 0.08);
+            border: 1px solid rgba(186, 0, 19, 0.15);
+            color: #ba0013 !important;
+            font-weight: 600;
+        }
+
+        .nav-active .material-symbols-outlined {
+            color: #ba0013 !important;
+        }
+
+        /* Del AI floating button â€” teal glass morphism, deliberately not the brand red,
+           so it reads as "assistant" rather than "navigation/loan action" */
+        .del-ai-glass {
+            background: linear-gradient(135deg, rgba(0, 132, 92, 0.75), rgba(0, 104, 72, 0.6));
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 104, 72, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .del-ai-glass:hover {
+            box-shadow: 0 12px 32px rgba(0, 104, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar-collapsed .sidebar-header {
+            padding-left: 0;
+            padding-right: 0;
+            flex-direction: column;
+            justify-content: center;
+            height: auto;
+            gap: 12px;
+        }
+    </style>
+    <link rel="stylesheet" href="../global-search.css" />
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex relative overflow-x-hidden">
+    <!-- Sidebar init: synchronous, no-flash collapsed state restore -->
+    <script>
+        (function () {
+            if (localStorage.getItem('del-sidebar-collapsed') === '1') {
+                document.documentElement.classList.add('sidebar-pre-collapsed');
+            }
+        })();
+    </script>
+
+    <!-- SideNavBar -->
+    <nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low shadow-xl flex flex-col py-6 z-50 transition-all-smooth"
+        id="main-sidebar">
+        <div class="sidebar-header px-6 mb-8 flex items-center justify-between h-14 transition-all-smooth"
+            id="sidebar-header">
+            <img alt="Del Capital" class="h-10 w-auto sidebar-logo-full transition-all-smooth"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrmf5z-to1BW3DzX3GOXFFDMKdJyH0wiH7bOCX0_WQd5C6DK25SSIIDgFkTxXRDGWI4G9hMk5XYSWsmusQL99viTG8RjBa7lMWT9OFeIWW-K8isZMMn3jU_4KrtrPvvrKsXK-rFcpRMh7jkt5SQInZNjAJFJcpLJrqk-IR6KtNnqWd2BLScPAcv7KLJ-AmPyehA-1DPCKV1zHY6ZGgZGvWm3G0p8z7s7hMktjH5y8sNfdP3raImiTLdrVQu3jmqF4j5Po" />
+                        <div class="logo-container sidebar-logo-compact hidden transition-all-smooth">
+                <div class="line left"></div>
+                <div class="line top"></div>
+                <div class="line middle"></div>
+                <div class="line bottom"></div>
+                <div class="line right"></div>
+            </div>
+            <button
+                class="p-1 rounded-md hover:bg-primary/10 text-secondary transition-all-smooth press-ack flex-shrink-0 outline-none focus:outline-none border-0"
+                id="sidebar-toggle"><span class="material-symbols-outlined">chevron_left</span></button>
+        </div>
+        <div class="flex-1 flex flex-col gap-2 px-4 overflow-y-auto overflow-x-hidden">
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Overview" href="../Overview%20Page/Overview.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Overview</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="My Loan" href="../del_capital_live_transfer_control_center/Loan.html">
+                <span class="material-symbols-outlined shrink-0"
+                    data-icon="account_balance_wallet">account_balance_wallet</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">My Loan</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Documents" href="../del_capital_ai_powered_document_management/Document.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="description">description</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Documents</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Profile" href="../account_profile_del_capital_customer_360/Profile.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="person">person</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Profile</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Actions" href="../Overview%20Page/QuickActions.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="flash_on">flash_on</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Actions</span>
+            </a>
+            <a class="nav-active rounded-lg px-4 py-3 flex items-center gap-4 transition-colors press-ack nav-item"
+                data-tooltip="Support" href="../del_capital_journey_aware_support_hub/Support.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="support_agent">support_agent</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Support</span>
+            </a>
+        </div>
+        <div class="px-4 mt-auto flex flex-col gap-4">
+            <div class="flex flex-col gap-2 border-t border-surface-variant pt-4 w-full">
+                <a class="text-secondary hover:text-primary flex items-center gap-4 font-label-md text-label-md transition-colors px-2 py-2 rounded-lg hover:bg-surface-variant/50 group press-ack nav-item"
+                    data-tooltip="RBI Compliances" href="../del_capital_rbi_compliance/Compliance.html">
+                    <span class="material-symbols-outlined text-[18px] shrink-0" data-icon="policy">policy</span>
+                    <span class="sidebar-text whitespace-nowrap">RBI Compliances</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col md:ml-[260px] h-full overflow-hidden transition-all-smooth" id="main-content">
+
+        <!-- TopNavBar -->
+                <!-- STANDARDISED HEADER: [Page Title] | [Search] | [Actions] -->
+        <header class="std-header">
+
+            <!-- LEFT: Page Title -->
+            <div class="std-header-left">
+                <span class="material-symbols-outlined std-page-icon">support_agent</span>
+                <h1 class="std-page-title">Support &amp; Help</h1>
+            </div>
+
+            <!-- CENTER: Global Search -->
+            <div class="std-header-center">
+                <div id="gs-bar">
+                    <span class="material-symbols-outlined gs-icon-left">search</span>
+                    <input id="gs-input" type="text" placeholder="Search anything... (Ctrl+K)" autocomplete="off" spellcheck="false" />
+                    <span class="gs-kbd">Ctrl+K</span>
+                    <div id="gs-dropdown" class="gs-hidden"></div>
+                </div>
+            </div>
+
+                <!-- RIGHT ZONE: Notifications + Profile -->
+                <div class="std-header-right">
+                    <!-- Notification Bell -->
+                    <div class="relative">
+                        <button class="js-notification-trigger std-icon-btn" aria-label="Notifications">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="std-notif-dot"></span>
+                        </button>
+                        <div class="js-notification-dropdown std-dropdown w-80 hidden">
+                            <div class="px-4 py-2.5 border-b border-surface-variant flex justify-between items-center">
+                                <span class="font-bold text-sm text-on-surface">Notifications</span>
+                                <span class="text-xs text-primary font-semibold cursor-pointer hover:underline">Mark all read</span>
+                            </div>
+                            <div class="max-h-64 overflow-y-auto divide-y divide-surface-variant/50">
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold text-on-surface">Disbursement Processing</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Your loan is currently at the RBI Settlement stage.</p>
+                                        <p class="text-[10px] text-outline mt-1">2 mins ago</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold text-on-surface">Document Verified</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Sanction letter has been verified successfully.</p>
+                                        <p class="text-[10px] text-outline mt-1">1 hour ago</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-transparent mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs text-on-surface">Welcome to Del Capital</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Your customer origin portal setup is complete.</p>
+                                        <p class="text-[10px] text-outline mt-1">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 border-t border-surface-variant text-center">
+                                <a href="#" class="text-xs text-primary font-bold hover:underline">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Profile Pill -->
+                    <div class="relative">
+                        <div class="js-profile-trigger std-profile-pill group" role="button" tabindex="0">
+                            <div class="std-avatar">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2xeJ8KplaYeiTWgqFAAxiV3TeAlSAVSJXsPuj4PuF7GW4p-iX9X2v7pq4kxnjThFDg-FMgef6sq2RkZ94a0D9AYCtuZjhuw2m4odEg5Oq8cUN2N39PLze6azTJmbuyJPoG4azpsqy2fdtskYTtOqmdWG2yOT4Q6Sg1e3n-i9xBUrAoZmA44QDoUMOKkiNgbbeFukd_yBECmZsI4WtNjOG9hJ1-p9cIcmIMh15BSXtHnOLW6Dkl_eufw" alt="Kathan Talati" />
+                            </div>
+                            <span class="std-profile-name">Kathan T.</span>
+                            <span class="material-symbols-outlined std-chevron group-hover:text-primary">expand_more</span>
+                        </div>
+                        <div class="js-profile-dropdown std-dropdown w-48 hidden">
+                            <a href="../account_profile_del_capital_customer_360/Profile.html" class="std-dd-item">
+                                <span class="material-symbols-outlined text-[18px]">edit</span> Edit Profile
+                            </a>
+                            <a href="../del_capital_journey_aware_support_hub/Support.html" class="std-dd-item">
+                                <span class="material-symbols-outlined text-[18px]">help_outline</span> Need Help?
+                            </a>
+                            <div class="border-t border-surface-variant my-1"></div>
+                            <a href="#" class="std-dd-item std-dd-danger">
+                                <span class="material-symbols-outlined text-[18px]">logout</span> Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>        </header>
+
+        <!-- Scrollable Canvas -->
+        <main
+            class="flex-1 overflow-y-auto p-gutter lg:p-stack-lg w-full max-w-container-max mx-auto space-y-gutter bg-[#F9FAFB]">
+
+            <div class="flex flex-col lg:flex-row gap-gutter">
+
+                <!-- Left Column (Main Content) -->
+                <div class="flex-1 flex flex-col gap-gutter">
+
+                    <!-- Featured Relationship Manager -->
+                    <section
+                        class="bg-surface-container-lowest rounded-xl border border-outline/30 p-6 flex flex-col md:flex-row items-center justify-between shadow-sm gap-6">
+                        <div class="flex items-center gap-4">
+                            <img class="w-16 h-16 rounded-full object-cover border-2 border-primary/20"
+                                alt="Portrait of Rahul Mehta, relationship manager"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOL7pJmfTsvNvQOCsXG80aYax6scQiLbxaiox_WrNXUN10gwrZxXuha4aNXrEexTAhNKRlh8_PdL0DdzftGX2lx1TW38L2j11VV9mXGyqcO4qMiHFJNrhMAHSC4BFNJ1biwxZqOqthDpiM4nvMnwTeAbzS5moHlntuBezaI1XER9aQy0U5zhXHOWGZs3_oplvQkSLy0GVIeOHKDwqnfS7xOLliQuGgzcLDv03yHyvGqpcR-kuYwpYEoQ" />
+                            <div>
+                                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Need Immediate Help?
+                                </h2>
+                                <div class="font-label-md text-label-md text-secondary mb-1">Talk to your Relationship
+                                    Manager</div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-on-surface font-headline-md text-headline-md font-semibold">Rahul Mehta</span>
+                                    <span class="text-secondary text-sm font-medium border-l border-outline/40 pl-2">+91 98765 43210</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 w-full md:w-auto">
+                            <button
+                                class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-primary text-white hover:bg-primary/90 py-3 px-6 rounded-lg transition-colors font-label-md text-label-md shadow-sm">
+                                <span class="material-symbols-outlined text-[20px]">call</span>
+                                Call
+                            </button>
+                            <button
+                                class="flex-1 md:flex-none flex items-center justify-center gap-2 border border-outline/50 text-on-surface-variant hover:bg-surface-container-low py-3 px-6 rounded-lg transition-colors font-label-md text-label-md">
+                                <span class="material-symbols-outlined text-[20px]">chat</span>
+                                Chat
+                            </button>
+                            <button
+                                class="flex-1 md:flex-none flex items-center justify-center gap-2 border border-outline/50 text-on-surface-variant hover:bg-surface-container-low py-3 px-6 rounded-lg transition-colors font-label-md text-label-md">
+                                <span class="material-symbols-outlined text-[20px]">mail</span>
+                                Email
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Raise Your Queries -->
+                    <section
+                        class="bg-neutral-200 rounded-xl border border-neutral-300 p-8 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden">
+                        <h2 class="font-headline-lg text-headline-lg mb-6 relative z-10 text-on-surface">Raise Your
+                            Queries</h2>
+                        <div class="relative w-full max-w-2xl z-10">
+                            <span
+                                class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary">support_agent</span>
+                            <input
+                                class="w-full pl-12 pr-4 py-4 rounded-xl border border-neutral-300 bg-white text-on-surface focus:border-neutral-400 focus:ring-2 focus:ring-neutral-400/20 outline-none transition-all font-body-lg text-body-lg shadow-sm"
+                                placeholder="Ask anything..." type="text" />
+                        </div>
+                        <div class="flex flex-wrap gap-2 justify-center mt-4 z-10">
+                            <button
+                                class="px-4 py-2 rounded-full bg-white border border-neutral-300 text-secondary font-label-md text-label-md hover:bg-neutral-50 transition-colors">Why
+                                was my PAN rejected?</button>
+                            <button
+                                class="px-4 py-2 rounded-full bg-white border border-neutral-300 text-secondary font-label-md text-label-md hover:bg-neutral-50 transition-colors">Where
+                                is my money?</button>
+                        </div>
+                    </section>
+
+                    <!-- Quick Actions Grid -->
+                    <section>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Quick Actions</h3>
+                            <a href="../Overview Page/QuickActions.html"
+                                class="text-primary font-label-md text-label-md font-semibold hover:underline flex items-center gap-1">
+                                View All
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div
+                                class="bg-surface-container-lowest rounded-xl p-4 border border-outline/30 hover:shadow-md transition-all cursor-pointer group flex flex-col items-center text-center gap-3">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-error-container/40 text-primary flex items-center justify-center group-hover:bg-error-container/60 transition-colors">
+                                    <span class="material-symbols-outlined text-[24px]">payments</span>
+                                </div>
+                                <span class="font-label-md text-label-md font-semibold text-on-surface">Pay EMI</span>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest rounded-xl p-4 border border-outline/30 hover:shadow-md transition-all cursor-pointer group flex flex-col items-center text-center gap-3">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-premium-navy/10 text-premium-navy flex items-center justify-center group-hover:bg-premium-navy/20 transition-colors">
+                                    <span class="material-symbols-outlined text-[24px]">timeline</span>
+                                </div>
+                                <span class="font-label-md text-label-md font-semibold text-on-surface">Track
+                                    Loan</span>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest rounded-xl p-4 border border-outline/30 hover:shadow-md transition-all cursor-pointer group flex flex-col items-center text-center gap-3">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-achievement-gold-container/60 text-achievement-gold flex items-center justify-center group-hover:bg-achievement-gold-container transition-colors">
+                                    <span class="material-symbols-outlined text-[24px]">build</span>
+                                </div>
+                                <span class="font-label-md text-label-md font-semibold text-on-surface">Raise
+                                    Ticket</span>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest rounded-xl p-4 border border-outline/30 hover:shadow-md transition-all cursor-pointer group flex flex-col items-center text-center gap-3">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-premium-navy/10 text-premium-navy flex items-center justify-center group-hover:bg-premium-navy/20 transition-colors">
+                                    <span class="material-symbols-outlined text-[24px]">badge</span>
+                                </div>
+                                <span class="font-label-md text-label-md font-semibold text-on-surface">Update
+                                    KYC</span>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest rounded-xl p-4 border border-outline/30 hover:shadow-md transition-all cursor-pointer group flex flex-col items-center text-center gap-3">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+                                    <span class="material-symbols-outlined text-[24px]">download</span>
+                                </div>
+                                <span class="font-label-md text-label-md font-semibold text-on-surface">Download
+                                    Documents</span>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest rounded-xl p-4 border border-outline/30 hover:shadow-md transition-all cursor-pointer group flex flex-col items-center text-center gap-3">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-surface-container-low text-secondary flex items-center justify-center group-hover:bg-surface-container transition-colors">
+                                    <span class="material-symbols-outlined text-[24px]">support_agent</span>
+                                </div>
+                                <span class="font-label-md text-label-md font-semibold text-on-surface">Talk to
+                                    RM</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Active Request Tracking -->
+                    <section>
+                        <h3 class="font-headline-md text-headline-md mb-4 text-on-surface">Open Requests</h3>
+                        <div
+                            class="bg-surface-container-lowest rounded-xl border border-outline/30 p-4 shadow-sm flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-achievement-gold-container/50 text-achievement-gold flex items-center justify-center">
+                                    <span class="material-symbols-outlined">pending_actions</span>
+                                </div>
+                                <div>
+                                    <div class="font-label-md text-label-md font-semibold text-on-surface">Ticket
+                                        #32451: Document Verification</div>
+                                    <div class="font-body-md text-body-md text-secondary">In Progress • Expected: 2
+                                        Hours</div>
+                                </div>
+                            </div>
+                            <button class="text-primary font-label-md text-label-md font-semibold hover:underline">View
+                                Details</button>
+                        </div>
+                    </section>
+
+                    <!-- Contextual Help Cards -->
+                    <section>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Recommended For You</h3>
+                            <span
+                                class="text-sm font-medium text-secondary bg-surface-container px-2 py-1 rounded-md">60%
+                                Profile Complete</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div
+                                class="bg-surface-container-lowest rounded-xl border border-outline/30 p-4 hover:shadow-sm transition-all flex items-start gap-4">
+                                <span class="material-symbols-outlined text-premium-navy mt-1">fact_check</span>
+                                <div>
+                                    <h4 class="font-label-md text-label-md font-semibold text-on-surface mb-1">Finish
+                                        KYC</h4>
+                                    <p class="font-body-md text-body-md text-secondary text-sm mb-3">Complete your video
+                                        KYC to expedite approval.</p>
+                                    <button
+                                        class="text-premium-navy font-label-md text-label-md font-semibold hover:underline">Start
+                                        Now</button>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest rounded-xl border border-outline/30 p-4 hover:shadow-sm transition-all flex items-start gap-4">
+                                <span class="material-symbols-outlined text-tertiary mt-1">upload_file</span>
+                                <div>
+                                    <h4 class="font-label-md text-label-md font-semibold text-on-surface mb-1">Upload
+                                        Salary Slip</h4>
+                                    <p class="font-body-md text-body-md text-secondary text-sm mb-3">Missing latest
+                                        month's salary slip.</p>
+                                    <button
+                                        class="text-tertiary font-label-md text-label-md font-semibold hover:underline">Upload
+                                        Document</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Right Sidebar (Support Control Center) -->
+                <aside class="w-full lg:w-[320px] flex flex-col gap-4">
+
+                    <!-- Application Status Snapshot -->
+                    <div class="bg-surface-container-lowest rounded-xl border border-outline/30 p-5 shadow-sm">
+                        <h3
+                            class="font-label-md text-label-md font-semibold text-on-surface mb-4 uppercase tracking-wider text-xs">
+                            Application Status</h3>
+                        <div class="mb-4">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-headline-xl text-headline-xl text-emerald-600 font-bold">60%</span>
+                                <span
+                                    class="font-label-md text-label-md text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 text-[10px] uppercase tracking-wider">Complete</span>
+                            </div>
+                            <div class="w-full bg-surface-container rounded-full h-2">
+                                <div class="bg-emerald-600 h-2 rounded-full" style="width: 62%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-secondary">Documents</span>
+                            <span class="font-medium text-on-surface">6/8 uploaded</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Chat Status -->
+                    <div class="bg-surface-container-lowest rounded-xl border border-outline/30 p-5 shadow-sm">
+                        <h3
+                            class="font-label-md text-label-md font-semibold text-on-surface mb-4 uppercase tracking-wider text-xs">
+                            Live Support Status</h3>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-3 h-3 rounded-full bg-tertiary animate-pulse"></div>
+                            <span class="font-medium text-on-surface"> Online</span>
+                        </div>
+                        <div class="text-secondary text-sm mb-4">Estimated Wait: <span
+                                class="font-medium text-on-surface">45s</span></div>
+                        <button
+                            class="w-full bg-on-surface text-white py-2 rounded-lg font-label-md text-label-md hover:bg-on-surface transition-colors">Start
+                            Live Chat</button>
+                    </div>
+
+                    <!-- Emergency Support -->
+                    <div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
+                        <div class="flex items-center gap-2 text-primary mb-2">
+                            <span class="material-symbols-outlined">warning</span>
+                            <h3 class="font-label-md text-label-md font-semibold uppercase tracking-wider text-xs">
+                                Emergency Support</h3>
+                        </div>
+                        <p class="text-sm text-primary mb-4">Urgent issue with disbursement or immediate fraud concern?
+                        </p>
+                        <button
+                            class="w-full bg-primary text-white py-2 rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors">Call
+                            Priority Line</button>
+                    </div>
+
+                    <!-- Download Center -->
+                    <div class="bg-surface-container-lowest rounded-xl border border-outline/30 p-5 shadow-sm">
+                        <h3
+                            class="font-label-md text-label-md font-semibold text-on-surface mb-4 uppercase tracking-wider text-xs">
+                            Download Center</h3>
+                        <div class="flex flex-col gap-3">
+                            <button
+                                class="flex items-center justify-between p-3 rounded-lg border border-surface-variant hover:bg-surface-container-low transition-colors group text-left">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-primary">description</span>
+                                    <span class="text-sm font-medium text-on-surface-variant">Loan Agreement</span>
+                                </div>
+                                <span class="material-symbols-outlined text-outline text-[20px]">download</span>
+                            </button>
+                            <button
+                                class="flex items-center justify-between p-3 rounded-lg border border-surface-variant hover:bg-surface-container-low transition-colors group text-left">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-primary">verified</span>
+                                    <span class="text-sm font-medium text-on-surface-variant">Sanction Letter</span>
+                                </div>
+                                <span class="material-symbols-outlined text-outline text-[20px]">download</span>
+                            </button>
+                            <button
+                                class="flex items-center justify-between p-3 rounded-lg border border-surface-variant hover:bg-surface-container-low transition-colors group text-left">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-outline group-hover:text-primary">receipt_long</span>
+                                    <span class="text-sm font-medium text-on-surface-variant">Disbursement
+                                        Receipt</span>
+                                </div>
+                                <span class="material-symbols-outlined text-outline text-[20px]">download</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Enterprise System Status -->
+                    <div class="bg-surface-container-lowest rounded-xl border border-outline/30 p-5 shadow-sm mt-auto">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3
+                                class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wider text-xs">
+                                Platform Status</h3>
+                            <span class="text-xs font-medium text-tertiary bg-tertiary/10 px-2 py-1 rounded">All
+                                Operational</span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-secondary">Payments</span>
+                                <span class="material-symbols-outlined text-tertiary text-[16px]">check_circle</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-secondary">Uploads</span>
+                                <span class="material-symbols-outlined text-tertiary text-[16px]">check_circle</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-secondary">Disbursements</span>
+                                <span class="material-symbols-outlined text-tertiary text-[16px]">check_circle</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </aside>
+            </div>
+        </main>
+
+    </div>
+
+    
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const profileTrigger = document.querySelector('.js-profile-trigger');
+        const profileDropdown = document.querySelector('.js-profile-dropdown');
+        const notifTrigger = document.querySelector('.js-notification-trigger');
+        const notifDropdown = document.querySelector('.js-notification-dropdown');
+
+        if (profileTrigger && profileDropdown) {
+            profileTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileDropdown.classList.toggle('hidden');
+                notifDropdown?.classList.add('hidden');
+            });
+        }
+
+        if (notifTrigger && notifDropdown) {
+            notifTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notifDropdown.classList.toggle('hidden');
+                profileDropdown?.classList.add('hidden');
+            });
+        }
+
+        document.addEventListener('click', () => {
+            profileDropdown?.classList.add('hidden');
+            notifDropdown?.classList.add('hidden');
+        });
+    });
+</script>
+
+    <!-- Floating Good News Alert Popup -->
+    <div id="good-news-popup" class="fixed bottom-6 right-6 max-w-sm bg-white border border-tertiary/30 rounded-2xl p-5 shadow-xl z-50 transition-all duration-300 transform translate-y-0 opacity-100 flex items-start gap-4">
+        <div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary shrink-0">
+            <span class="material-symbols-outlined text-[24px]">check_circle</span>
+        </div>
+        <div class="flex-1 pr-6">
+            <h4 class="font-bold text-tertiary text-sm mb-1">Good News!</h4>
+            <p class="text-xs text-secondary leading-normal">Your application is currently under final review. Estimated approval: Today.</p>
+        </div>
+        <button id="close-good-news" class="absolute top-3 right-3 text-secondary hover:text-on-surface transition-colors p-1 hover:bg-surface-container-low rounded-full">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const popup = document.getElementById('good-news-popup');
+            const closeBtn = document.getElementById('close-good-news');
+            if (popup && closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    popup.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+                    setTimeout(() => popup.remove(), 300);
+                });
+            }
+        });
+</script>
+    <script src="../global-search.js"></script>
+    <script src="../sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Del Capital - LOS Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "primary": "#ba0013",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "on-secondary-fixed": "#141b2b",
+                        "on-primary-fixed": "#410002",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-variant": "#dce2f3",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ffdad6",
+                        "primary-container": "#e31e24",
+                        "error": "#C4442B",
+                        "inverse-primary": "#ffb4ab",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#c00014",
+                        "on-surface-variant": "#5d3f3c",
+                        "secondary-fixed": "#dce2f7",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-container": "#E5DED6",
+                        "secondary-container": "#DCE3EE",
+                        "surface-dim": "#d3daea",
+                        "secondary": "#3D4A5C",
+                        "outline": "#A69B8D",
+                        "on-surface": "#151c27",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface-container-highest": "#dce2f3",
+                        "on-secondary-container": "#5c6274",
+                        "surface": "#F7F5F0",
+                        "on-secondary-fixed-variant": "#2C3A52",
+                        "tertiary": "#006848",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-error": "#ffffff",
+                        "on-background": "#151c27",
+                        "on-primary-fixed-variant": "#93000d",
+                        "surface-container-low": "#EEE9E3",
+                        "inverse-surface": "#2a313d",
+                        "on-tertiary": "#ffffff",
+                        "background": "#F7F5F0",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#eefff3",
+                        "on-primary-container": "#fffafa",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "surface-bright": "#F7F5F0",
+                        "outline-variant": "#E5DFD3",
+                        "tertiary-container": "#00845c",
+                        "achievement-gold": "#C9A227",
+                        "achievement-gold-container": "#F5EBC7",
+                        "premium-navy": "#1B2A4A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "margin-mobile": "1rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1.5rem",
+                        "container-max": "1440px",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom pulse animation for live status */
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                box-shadow: 0 0 0 0 rgba(0, 104, 72, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(0, 104, 72, 0);
+            }
+
+            100% {
+                transform: scale(0.8);
+                box-shadow: 0 0 0 0 rgba(0, 104, 72, 0);
+            }
+        }
+
+        .animate-pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes flow-dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        .animate-flow {
+            stroke-dasharray: 5 5;
+            animation: flow-dash 1s linear infinite;
+        }
+    
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Tooltip styles */
+        .nav-item {
+            position: relative;
+        }
+
+        .sidebar-collapsed .nav-item:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 10px;
+            background-color: var(--tw-colors-inverse-surface);
+            color: var(--tw-colors-inverse-on-surface);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        /* Active nav item ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â glass morphism in the brand red.
+           The mark stays; the fill becomes frosted glass instead of a flat block. */
+        .nav-active {
+            background: rgba(186, 0, 19, 0.08);
+            border: 1px solid rgba(186, 0, 19, 0.15);
+            color: #ba0013 !important;
+            font-weight: 600;
+        }
+
+        .nav-active .material-symbols-outlined {
+            color: #ba0013 !important;
+        }
+
+        /* Del AI floating button ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â teal glass morphism, deliberately not the brand red,
+           so it reads as "assistant" rather than "navigation/loan action" */
+        .del-ai-glass {
+            background: linear-gradient(135deg, rgba(0, 132, 92, 0.75), rgba(0, 104, 72, 0.6));
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 104, 72, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .del-ai-glass:hover {
+            box-shadow: 0 12px 32px rgba(0, 104, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+    
+        .sidebar-collapsed .sidebar-header {
+            padding-left: 0;
+            padding-right: 0;
+            flex-direction: column;
+            justify-content: center;
+            height: auto;
+            gap: 12px;
+        }
+    
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Tooltip styles */
+        .nav-item {
+            position: relative;
+        }
+
+        .sidebar-collapsed .nav-item:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 10px;
+            background-color: var(--tw-colors-inverse-surface);
+            color: var(--tw-colors-inverse-on-surface);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        /* Active nav item â€” glass morphism in the brand red.
+           The mark stays; the fill becomes frosted glass instead of a flat block. */
+        .nav-active {
+            background: rgba(186, 0, 19, 0.08);
+            border: 1px solid rgba(186, 0, 19, 0.15);
+            color: #ba0013 !important;
+            font-weight: 600;
+        }
+
+        .nav-active .material-symbols-outlined {
+            color: #ba0013 !important;
+        }
+
+        /* Del AI floating button â€” teal glass morphism, deliberately not the brand red,
+           so it reads as "assistant" rather than "navigation/loan action" */
+        .del-ai-glass {
+            background: linear-gradient(135deg, rgba(0, 132, 92, 0.75), rgba(0, 104, 72, 0.6));
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 104, 72, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .del-ai-glass:hover {
+            box-shadow: 0 12px 32px rgba(0, 104, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+    
+        .sidebar-collapsed .sidebar-header {
+            padding-left: 0;
+            padding-right: 0;
+            flex-direction: column;
+            justify-content: center;
+            height: auto;
+            gap: 12px;
+        }
+    </style>
+    <link rel="stylesheet" href="../global-search.css" />
+</head>
+
+<body class="bg-background text-on-surface font-body-lg overflow-x-hidden flex relative min-h-screen">
+    <!-- Sidebar init: synchronous, no-flash collapsed state restore -->
+    <script>
+        (function () {
+            if (localStorage.getItem('del-sidebar-collapsed') === '1') {
+                document.documentElement.classList.add('sidebar-pre-collapsed');
+            }
+        })();
+    </script>
+    <!-- TopNavBar -->
+    
+    <!-- SideNavBar -->
+    <nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low shadow-xl flex flex-col py-6 z-50 transition-all-smooth"
+        id="main-sidebar">
+        <div class="sidebar-header px-6 mb-8 flex items-center justify-between h-14 transition-all-smooth" id="sidebar-header">
+            <img alt="Del Capital" class="h-10 w-auto sidebar-logo-full transition-all-smooth"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrmf5z-to1BW3DzX3GOXFFDMKdJyH0wiH7bOCX0_WQd5C6DK25SSIIDgFkTxXRDGWI4G9hMk5XYSWsmusQL99viTG8RjBa7lMWT9OFeIWW-K8isZMMn3jU_4KrtrPvvrKsXK-rFcpRMh7jkt5SQInZNjAJFJcpLJrqk-IR6KtNnqWd2BLScPAcv7KLJ-AmPyehA-1DPCKV1zHY6ZGgZGvWm3G0p8z7s7hMktjH5y8sNfdP3raImiTLdrVQu3jmqF4j5Po" />
+                        <div class="logo-container sidebar-logo-compact hidden transition-all-smooth">
+                <div class="line left"></div>
+                <div class="line top"></div>
+                <div class="line middle"></div>
+                <div class="line bottom"></div>
+                <div class="line right"></div>
+            </div>
+            <button
+                class="p-1 rounded-md hover:bg-primary/10 text-secondary transition-all-smooth press-ack flex-shrink-0 outline-none focus:outline-none border-0"
+                id="sidebar-toggle"><span class="material-symbols-outlined">chevron_left</span></button>
+        </div>
+        <div class="flex-1 flex flex-col gap-2 px-4 overflow-y-auto overflow-x-hidden">
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Overview" href="../Overview%20Page/Overview.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Overview</span>
+            </a>
+            <a class="nav-active rounded-lg px-4 py-3 flex items-center gap-4 transition-colors press-ack nav-item"
+                data-tooltip="My Loan" href="../del_capital_live_transfer_control_center/Loan.html">
+                <span class="material-symbols-outlined shrink-0"
+                    data-icon="account_balance_wallet">account_balance_wallet</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">My Loan</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Documents" href="../del_capital_ai_powered_document_management/Document.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="description">description</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Documents</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Profile" href="../account_profile_del_capital_customer_360/Profile.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="person">person</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Profile</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Actions" href="../Overview%20Page/QuickActions.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="flash_on">flash_on</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Actions</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Support" href="../del_capital_journey_aware_support_hub/Support.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="support_agent">support_agent</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Support</span>
+            </a>
+        </div>
+        <div class="px-4 mt-auto flex flex-col gap-4">
+            <div class="flex flex-col gap-2 border-t border-surface-variant pt-4 w-full">
+                <a class="text-secondary hover:text-primary flex items-center gap-4 font-label-md text-label-md transition-colors px-2 py-2 rounded-lg hover:bg-surface-variant/50 group press-ack nav-item"
+                    data-tooltip="RBI Compliances" href="../del_capital_rbi_compliance/Compliance.html">
+                    <span class="material-symbols-outlined text-[18px] shrink-0"
+                        data-icon="policy">policy</span>
+                    <span class="sidebar-text whitespace-nowrap">RBI Compliances</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- Mobile Bottom Nav -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-surface-variant z-50 px-2 py-2 flex justify-between pb-safe">
+        <a class="flex flex-col items-center justify-center p-2 text-secondary" href="../Overview%20Page/Overview.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] mt-1 font-medium">Overview</span>
+        </a>
+        <a class="flex flex-col items-center justify-center p-2 text-primary" href="../del_capital_live_transfer_control_center/Loan.html">
+            <span class="material-symbols-outlined fill">account_balance_wallet</span>
+            <span class="text-[10px] mt-1 font-medium font-bold">My Loan</span>
+        </a>
+        <a class="flex flex-col items-center justify-center p-2 text-secondary" href="../del_capital_ai_powered_document_management/Document.html">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-[10px] mt-1 font-medium">Documents</span>
+        </a>
+        <a class="flex flex-col items-center justify-center p-2 text-secondary" href="../account_profile_del_capital_customer_360/Profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px] mt-1 font-medium">Profile</span>
+        </a>
+    </nav>
+    <!-- Main Canvas -->
+    <main class="flex-1 ml-[260px] flex flex-col min-h-screen relative pb-20 transition-all-smooth" id="main-content">
+            <!-- STANDARDISED HEADER: [Page Title] | [Search] | [Actions] -->
+        <header class="std-header">
+
+            <!-- LEFT: Page Title -->
+            <div class="std-header-left">
+                <span class="material-symbols-outlined std-page-icon">account_balance_wallet</span>
+                <h1 class="std-page-title">My Loan</h1>
+            </div>
+
+            <!-- CENTER: Global Search -->
+            <div class="std-header-center">
+                <div id="gs-bar">
+                    <span class="material-symbols-outlined gs-icon-left">search</span>
+                    <input id="gs-input" type="text" placeholder="Search anything... (Ctrl+K)" autocomplete="off" spellcheck="false" />
+                    <span class="gs-kbd">Ctrl+K</span>
+                    <div id="gs-dropdown" class="gs-hidden"></div>
+                </div>
+            </div>
+
+                <!-- RIGHT ZONE: Notifications + Profile -->
+                <div class="std-header-right">
+                    <!-- Notification Bell -->
+                    <div class="relative">
+                        <button class="js-notification-trigger std-icon-btn" aria-label="Notifications">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="std-notif-dot"></span>
+                        </button>
+                        <div class="js-notification-dropdown std-dropdown w-80 hidden">
+                            <div class="px-4 py-2.5 border-b border-surface-variant flex justify-between items-center">
+                                <span class="font-bold text-sm text-on-surface">Notifications</span>
+                                <span class="text-xs text-primary font-semibold cursor-pointer hover:underline">Mark all read</span>
+                            </div>
+                            <div class="max-h-64 overflow-y-auto divide-y divide-surface-variant/50">
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold text-on-surface">Disbursement Processing</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Your loan is currently at the RBI Settlement stage.</p>
+                                        <p class="text-[10px] text-outline mt-1">2 mins ago</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold text-on-surface">Document Verified</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Sanction letter has been verified successfully.</p>
+                                        <p class="text-[10px] text-outline mt-1">1 hour ago</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-transparent mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs text-on-surface">Welcome to Del Capital</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Your customer origin portal setup is complete.</p>
+                                        <p class="text-[10px] text-outline mt-1">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 border-t border-surface-variant text-center">
+                                <a href="#" class="text-xs text-primary font-bold hover:underline">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Profile Pill -->
+                    <div class="relative">
+                        <div class="js-profile-trigger std-profile-pill group" role="button" tabindex="0">
+                            <div class="std-avatar">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2xeJ8KplaYeiTWgqFAAxiV3TeAlSAVSJXsPuj4PuF7GW4p-iX9X2v7pq4kxnjThFDg-FMgef6sq2RkZ94a0D9AYCtuZjhuw2m4odEg5Oq8cUN2N39PLze6azTJmbuyJPoG4azpsqy2fdtskYTtOqmdWG2yOT4Q6Sg1e3n-i9xBUrAoZmA44QDoUMOKkiNgbbeFukd_yBECmZsI4WtNjOG9hJ1-p9cIcmIMh15BSXtHnOLW6Dkl_eufw" alt="Kathan Talati" />
+                            </div>
+                            <span class="std-profile-name">Kathan T.</span>
+                            <span class="material-symbols-outlined std-chevron group-hover:text-primary">expand_more</span>
+                        </div>
+                        <div class="js-profile-dropdown std-dropdown w-48 hidden">
+                            <a href="../account_profile_del_capital_customer_360/Profile.html" class="std-dd-item">
+                                <span class="material-symbols-outlined text-[18px]">edit</span> Edit Profile
+                            </a>
+                            <a href="../del_capital_journey_aware_support_hub/Support.html" class="std-dd-item">
+                                <span class="material-symbols-outlined text-[18px]">help_outline</span> Need Help?
+                            </a>
+                            <div class="border-t border-surface-variant my-1"></div>
+                            <a href="#" class="std-dd-item std-dd-danger">
+                                <span class="material-symbols-outlined text-[18px]">logout</span> Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>        </header>
+    <div class="flex-1 p-4 md:p-6 lg:p-gutter max-w-container-max mx-auto w-full">
+        <!-- Header Section -->
+        <div class="mb-8">
+            <h1 class="font-headline-xl text-headline-xl text-on-surface mb-1 flex items-center gap-2">
+                Moving Your Funds Securely <span class="text-2xl">💸</span>
+            </h1>
+            <p class="text-secondary font-body-md">Application ID: DEL-20260701-0001</p>
+        </div>
+        <!-- Hero Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <!-- Live Fund Tracker (Top Right replacement) -->
+            <div
+                class="md:col-span-3 bg-surface-container-lowest border border-surface-variant rounded-xl p-5 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-primary-container/10 p-3 rounded-full">
+                        <span class="material-symbols-outlined text-primary-container text-3xl">currency_rupee</span>
+                    </div>
+                    <div>
+                        <p class="text-secondary font-label-md mb-1">Money in Transit</p>
+                        <p class="font-headline-xl text-headline-xl text-on-surface">₹5,00,000</p>
+                    </div>
+                </div>
+                <div class="flex-1 md:px-8 w-full md:w-auto">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span class="text-secondary">Current Location</span>
+                        <span class="font-medium">RBI Settlement Network</span>
+                    </div>
+                    <div class="h-2 bg-surface-variant rounded-full overflow-hidden w-full">
+                        <div class="h-full bg-tertiary rounded-full w-2/3 animate-pulse"></div>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="bg-tertiary text-on-tertiary px-3 py-1 rounded-full text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-surface-container-lowest animate-pulse-ring"></span>
+                            Live
+                        </span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-secondary font-label-md">Expected Time</p>
+                        <p class="font-headline-md text-headline-md text-on-surface">Today, 03:45 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Main Content Layout (Grid) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Column: Primary Tracking (Spans 8 cols on lg) -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+                <!-- Live Money Journey (Premium Redesign) -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-surface-container-lowest to-surface-container-low border border-outline/30 shadow-sm p-8">
+                    <!-- Background abstract glows -->
+                    <div class="absolute -top-24 -left-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-tertiary/10 rounded-full blur-3xl"></div>
+
+                    <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
+                        <div>
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-1 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">route</span>
+                                Live Transfer Status
+                            </h2>
+                            <p class="text-secondary font-body-md">Real-time tracking of your loan disbursement</p>
+                        </div>
+                        <div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2 rounded-full border border-surface-variant shadow-sm">
+                            <span class="relative flex h-3 w-3">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary"></span>
+                            </span>
+                            <span class="text-sm font-bold text-tertiary uppercase tracking-wider">Live Tracking</span>
+                        </div>
+                    </div>
+
+                    <!-- Stepper -->
+                    <div class="relative py-4 overflow-x-auto hide-scrollbar z-10">
+                        <div class="flex items-start justify-between min-w-[760px] relative px-8">
+                            <!-- Connector Track (Background) -->
+                            <div class="absolute top-7 left-14 right-14 h-2 bg-surface-variant rounded-full overflow-hidden">
+                                <!-- Animated Progress Bar -->
+                                <div class="h-full bg-gradient-to-r from-tertiary via-primary to-primary rounded-full relative" style="width: 55%;">
+                                </div>
+                            </div>
+
+                            <!-- Step 1: Disbursed -->
+                            <div class="relative flex flex-col items-center group w-32">
+                                <div class="w-14 h-14 rounded-full bg-tertiary text-on-primary shadow-lg ring-4 ring-tertiary/20 flex items-center justify-center transition-transform group-hover:scale-110 z-10 relative">
+                                    <span class="material-symbols-outlined text-[24px]">account_balance</span>
+                                    <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-surface-container-lowest rounded-full border-2 border-tertiary flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-tertiary text-[12px] font-bold">check</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex flex-col items-center text-center">
+                                    <div class="bg-surface-container-lowest px-3 py-1.5 rounded-lg shadow-sm border border-outline/10 text-center w-full">
+                                        <p class="font-bold text-on-surface text-sm whitespace-nowrap">Del Capital</p>
+                                        <p class="text-[10px] text-tertiary font-bold uppercase tracking-wider mt-0.5">Disbursed</p>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-2 font-medium">02:58 PM</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Security -->
+                            <div class="relative flex flex-col items-center group w-32">
+                                <div class="w-14 h-14 rounded-full bg-tertiary text-on-primary shadow-lg ring-4 ring-tertiary/20 flex items-center justify-center transition-transform group-hover:scale-110 z-10 relative">
+                                    <span class="material-symbols-outlined text-[24px]">shield_locked</span>
+                                    <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-surface-container-lowest rounded-full border-2 border-tertiary flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-tertiary text-[12px] font-bold">check</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex flex-col items-center text-center">
+                                    <div class="bg-surface-container-lowest px-3 py-1.5 rounded-lg shadow-sm border border-outline/10 text-center w-full">
+                                        <p class="font-bold text-on-surface text-sm whitespace-nowrap">Security</p>
+                                        <p class="text-[10px] text-tertiary font-bold uppercase tracking-wider mt-0.5">Verified</p>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-2 font-medium">02:59 PM</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: RBI Settlement (Active) -->
+                            <div class="relative flex flex-col items-center w-32">
+                                <div class="absolute top-0 w-14 h-14 bg-amber-500/20 rounded-full animate-ping z-0"></div>
+                                <div class="w-14 h-14 rounded-full bg-surface-container-lowest border-2 border-amber-500 text-amber-500 shadow-xl ring-4 ring-amber-500/20 flex items-center justify-center z-10 relative">
+                                    <span class="material-symbols-outlined text-[24px] animate-spin">sync</span>
+                                </div>
+                                <div class="mt-4 flex flex-col items-center text-center">
+                                    <div class="bg-amber-500 px-3 py-1.5 rounded-lg shadow-md border border-amber-500 text-center w-full transform -translate-y-1">
+                                        <p class="font-bold text-on-primary text-sm whitespace-nowrap">RBI Network</p>
+                                        <p class="text-[10px] text-amber-100 font-bold uppercase tracking-wider mt-0.5">Processing</p>
+                                    </div>
+                                    <p class="text-xs text-amber-500 font-bold mt-2 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                        In Progress
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Receiving Bank -->
+                            <div class="relative flex flex-col items-center group w-32 opacity-60 hover:opacity-100 transition-opacity">
+                                <div class="w-14 h-14 rounded-full bg-surface-container-lowest border-2 border-dashed border-outline text-secondary flex items-center justify-center z-10">
+                                    <span class="material-symbols-outlined text-[24px]">account_balance</span>
+                                </div>
+                                <div class="mt-4 flex flex-col items-center text-center">
+                                    <div class="bg-transparent px-3 py-1.5 rounded-lg border border-outline/30 text-center w-full">
+                                        <p class="font-bold text-on-surface text-sm whitespace-nowrap">HDFC Bank</p>
+                                        <p class="text-[10px] text-secondary font-medium uppercase tracking-wider mt-0.5">Pending</p>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-2">Est. 03:43 PM</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 5: User Account -->
+                            <div class="relative flex flex-col items-center group w-32 opacity-60 hover:opacity-100 transition-opacity">
+                                <div class="w-14 h-14 rounded-full bg-surface-container-lowest border-2 border-dashed border-outline text-secondary flex items-center justify-center z-10">
+                                    <span class="material-symbols-outlined text-[24px]">person</span>
+                                </div>
+                                <div class="mt-4 flex flex-col items-center text-center">
+                                    <div class="bg-transparent px-3 py-1.5 rounded-lg border border-outline/30 text-center w-full">
+                                        <p class="font-bold text-on-surface text-sm whitespace-nowrap">Your Account</p>
+                                        <p class="text-[10px] text-secondary font-medium uppercase tracking-wider mt-0.5">Pending</p>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-2">Est. 03:45 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disbursement Summary Card (Left Column, below Live Transfer Status) -->
+                <div class="bg-surface-container-lowest border border-surface-variant rounded-2xl p-8 shadow-sm flex flex-col gap-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-headline-lg text-headline-lg text-on-surface mb-1 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-[28px]">receipt_long</span> 
+                                Disbursement Breakdown
+                            </h3>
+                            <p class="text-secondary font-body-md">Official itemized statement for your loan payout</p>
+                        </div>
+                        <span class="bg-surface-container-high text-secondary px-3 py-1 rounded-full text-xs font-bold border border-outline-variant">Verified Payout</span>
+                    </div>
+
+                    <!-- Visual Segmented Payout Bar -->
+                    <div class="space-y-2 mt-2">
+                        <div class="flex justify-between text-xs font-bold text-secondary">
+                            <span>Net Payout (98.88%)</span>
+                            <span>Deductions (1.12%)</span>
+                        </div>
+                        <div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden flex border border-outline-variant/40">
+                            <!-- Net payout segment -->
+                            <div class="h-full bg-secondary/80" style="width: 98.88%;" title="Net Payout: ₹4,94,410.00"></div>
+                            <!-- Deductions segment -->
+                            <div class="h-full bg-primary/40" style="width: 1.12%;" title="Deductions: ₹5,590.00"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-secondary">
+                            <span>₹4,94,410.00 credited to bank</span>
+                            <span>₹5,590.00 withheld</span>
+                        </div>
+                    </div>
+
+                    <!-- Ledger Table Grid -->
+                    <div class="border border-outline-variant rounded-xl overflow-hidden mt-2 bg-surface-container-low/20">
+                        <div class="grid grid-cols-12 gap-2 bg-surface-container-low/60 px-4 py-3 text-xs font-bold text-secondary border-b border-outline-variant">
+                            <div class="col-span-8">Description</div>
+                            <div class="col-span-4 text-right">Amount</div>
+                        </div>
+                        
+                        <!-- Row 1: Sanctioned -->
+                        <div class="grid grid-cols-12 gap-2 px-4 py-4 text-sm border-b border-outline-variant/50 hover:bg-surface-container-low/30 transition-colors items-center">
+                            <div class="col-span-8 flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-[18px] text-secondary">add_circle_outline</span>
+                                <div>
+                                    <p class="font-bold text-on-surface">Sanctioned Principal</p>
+                                    <p class="text-xs text-secondary mt-0.5">Total approved loan amount</p>
+                                </div>
+                            </div>
+                            <div class="col-span-4 text-right font-bold text-on-surface">₹5,00,000.00</div>
+                        </div>
+                        
+                        <!-- Row 2: Processing Fee -->
+                        <div class="grid grid-cols-12 gap-2 px-4 py-4 text-sm border-b border-outline-variant/50 hover:bg-surface-container-low/30 transition-colors items-center">
+                            <div class="col-span-8 flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-[18px] text-secondary">remove_circle_outline</span>
+                                <div>
+                                    <p class="font-medium text-secondary">Processing Charges & GST</p>
+                                    <p class="text-xs text-secondary mt-0.5">One-time administrative processing fee</p>
+                                </div>
+                            </div>
+                            <div class="col-span-4 text-right font-medium text-secondary">-₹3,540.00</div>
+                        </div>
+                        
+                        <!-- Row 3: Stamp Duty -->
+                        <div class="grid grid-cols-12 gap-2 px-4 py-4 text-sm border-b border-outline-variant/50 hover:bg-surface-container-low/30 transition-colors items-center">
+                            <div class="col-span-8 flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-[18px] text-secondary">remove_circle_outline</span>
+                                <div>
+                                    <p class="font-medium text-secondary">Stamp Duty Charges</p>
+                                    <p class="text-xs text-secondary mt-0.5">State government tax for legal validation</p>
+                                </div>
+                            </div>
+                            <div class="col-span-4 text-right font-medium text-secondary">-₹1,200.00</div>
+                        </div>
+                        
+                        <!-- Row 4: Pre-EMI -->
+                        <div class="grid grid-cols-12 gap-2 px-4 py-4 text-sm hover:bg-surface-container-low/30 transition-colors items-center">
+                            <div class="col-span-8 flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-[18px] text-secondary">remove_circle_outline</span>
+                                <div>
+                                    <p class="font-medium text-secondary">Pre-EMI Broken Period Interest</p>
+                                    <p class="text-xs text-secondary mt-0.5">Interest calculated up to first repayment schedule</p>
+                                </div>
+                            </div>
+                            <div class="col-span-4 text-right font-medium text-secondary">-₹850.00</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payout Total Footer -->
+                    <div class="p-6 bg-surface-container-low border border-outline-variant rounded-xl flex justify-between items-center shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-tertiary text-[28px] shrink-0">check_circle</span>
+                            <div>
+                                <p class="text-sm text-on-surface font-bold uppercase tracking-wider mb-0.5">Net Disbursed Payout</p>
+                                <p class="text-xs text-secondary font-medium">To be credited to HDFC Bank Acc: XXXX 8920</p>
+                            </div>
+                        </div>
+                        <span class="font-headline-xl text-headline-xl text-on-surface font-extrabold">₹4,94,410.00</span>
+                    </div>
+                </div>
+
+                <!-- Post-Disbursement Checklist Card -->
+                <div class="bg-surface-container-lowest border border-surface-variant rounded-2xl p-8 shadow-sm flex flex-col gap-6">
+                    <div>
+                        <h3 class="font-headline-lg text-headline-lg text-on-surface mb-1 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-tertiary text-[28px]">fact_check</span> 
+                            Post-Disbursement Roadmap
+                        </h3>
+                        <p class="text-secondary font-body-md">Timeline of critical next steps after your funds are credited.</p>
+                    </div>
+
+                    <div class="relative pl-6 border-l border-outline-variant/60 ml-3 space-y-8 my-2">
+                        <!-- Step 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] top-0 w-6 h-6 rounded-full bg-surface-container-low border-2 border-outline-variant flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[14px] text-secondary">pending</span>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-sm font-bold text-on-surface">Bank Payout Credit</h4>
+                                    <span class="text-[10px] font-bold text-secondary bg-surface-container-low px-2 py-0.5 rounded uppercase">Waiting</span>
+                                </div>
+                                <p class="text-xs text-secondary mt-1">SMS confirmation from HDFC Bank with deposit transaction details once settlement completes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] top-0 w-6 h-6 rounded-full bg-surface-container-low border-2 border-outline-variant flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-sm font-bold text-on-surface">Amortization Welcome Kit</h4>
+                                    <span class="text-[10px] font-bold text-secondary bg-surface-container-low px-2 py-0.5 rounded uppercase">Scheduled</span>
+                                </div>
+                                <p class="text-xs text-secondary mt-1">Detailed welcome letter, official repayment schedule, and key facts statement sent to registered email.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] top-0 w-6 h-6 rounded-full bg-surface-container-low border-2 border-outline-variant flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-sm font-bold text-on-surface">Auto-Debit Setup Verification</h4>
+                                    <span class="text-[10px] font-bold text-secondary bg-surface-container-low px-2 py-0.5 rounded uppercase">Scheduled</span>
+                                </div>
+                                <p class="text-xs text-secondary mt-1">Verification and activation of the e-Mandate setup on your registered HDFC Bank account.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] top-0 w-6 h-6 rounded-full bg-surface-container-low border-2 border-outline-variant flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-sm font-bold text-on-surface">First EMI Repayment</h4>
+                                    <span class="text-[10px] font-bold text-secondary bg-surface-container-low px-2 py-0.5 rounded uppercase">Scheduled</span>
+                                </div>
+                                <p class="text-xs text-secondary mt-1">Automatic debit of ₹12,450.00 scheduled for execution on 22 July 2026.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Transfer Control Center (Spans 4 cols on lg) -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                <!-- Transfer Control Center -->
+                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Transfer Control Center</h3>
+                    <!-- Health -->
+                    <div class="bg-surface-container-low rounded-lg p-4 mb-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-secondary mb-1">Transfer Health</p>
+                            <p class="text-sm font-bold text-on-surface flex items-center gap-1">
+                                <span class="material-symbols-outlined text-tertiary text-sm">health_and_safety</span>
+                                99.98% Success Probability
+                            </p>
+                        </div>
+                        <span
+                            class="bg-tertiary/10 text-tertiary border border-tertiary/20 px-2 py-1 rounded text-[10px] font-bold">Normal
+                            Status</span>
+                    </div>
+                    <!-- Live Feed -->
+                    <div class="mb-4">
+                        <p class="text-xs font-bold text-on-surface mb-2">Live Status Feed</p>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 animate-pulse"></div>
+                                <div>
+                                    <p class="text-sm text-on-surface">Funds entered RBI settlement</p>
+                                    <p class="text-[10px] text-secondary">2 sec ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 opacity-70">
+                                <div class="w-2 h-2 rounded-full bg-surface-variant mt-1.5"></div>
+                                <div>
+                                    <p class="text-sm text-on-surface">Security checks passed</p>
+                                    <p class="text-[10px] text-secondary">1 min ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ETA -->
+                    <div class="border-t border-surface-variant pt-4 mb-4">
+                        <p class="text-xs text-secondary mb-1">Timeline ETA</p>
+                        <p class="text-sm font-bold text-on-surface">Next Step: Receiving Bank Credit</p>
+                        <p class="text-tertiary font-medium text-sm mt-1">ETA: 8 Minutes</p>
+                    </div>
+                    <!-- Insights -->
+                    <div class="bg-blue-50 text-primary rounded-lg p-3 text-xs flex items-start gap-2">
+                        <span class="material-symbols-outlined text-sm">insights</span>
+                        <p>This transfer is moving <strong>12% faster</strong> than average for your bank.</p>
+                    </div>
+                </div>
+                <!-- EMI Calendar -->
+                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">calendar_month</span></span> Repayment Calendar
+                        </h3>
+                        <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded uppercase flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Mandate Active
+                        </span>
+                    </div>
+                    
+                    <!-- Calendar Container -->
+                    <div class="flex-1 flex flex-col gap-6">
+                        <!-- Calendar Widget (Broad, 100% width) -->
+                        <div class="w-full bg-surface-container-low/40 rounded-xl p-4 border border-outline-variant">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="font-semibold text-xs text-on-surface">July 2026</span>
+                                <div class="flex gap-1">
+                                    <button class="p-1 hover:bg-surface-container-low rounded"><span class="material-symbols-outlined text-[16px] text-secondary">chevron_left</span></button>
+                                    <button class="p-1 hover:bg-surface-container-low rounded"><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span></button>
+                                </div>
+                            </div>
+                            <!-- Days of Week -->
+                            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-secondary mb-2">
+                                <div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div>S</div>
+                            </div>
+                            <!-- Date Grid -->
+                            <div class="grid grid-cols-7 gap-1 text-center text-xs">
+                                <!-- Week 1 -->
+                                <div class="p-1.5 text-secondary">29</div>
+                                <div class="p-1.5 text-secondary">30</div>
+                                <div class="p-1.5 font-medium text-on-surface">1</div>
+                                <div class="p-1.5 font-medium text-on-surface">2</div>
+                                <div class="p-1.5 font-medium text-on-surface">3</div>
+                                <div class="p-1.5 font-medium text-on-surface">4</div>
+                                <div class="p-1.5 font-medium text-on-surface">5</div>
+                                
+                                <!-- Week 2 -->
+                                <div class="p-1.5 font-medium text-on-surface">6</div>
+                                <div class="p-1.5 font-medium text-on-surface">7</div>
+                                <div class="p-1.5 font-medium text-on-surface">8</div>
+                                <div class="p-1.5 font-medium text-on-surface">9</div>
+                                <div class="p-1.5 font-medium text-on-surface">10</div>
+                                <div class="p-1.5 font-medium text-on-surface">11</div>
+                                <div class="p-1.5 font-medium text-on-surface">12</div>
+
+                                <!-- Week 3 -->
+                                <div class="p-1.5 font-medium text-on-surface">13</div>
+                                <div class="p-1.5 font-medium text-on-surface">14</div>
+                                <div class="p-1.5 font-medium text-on-surface">15</div>
+                                <div class="p-1.5 font-medium text-on-surface">16</div>
+                                <div class="p-1.5 font-medium text-on-surface">17</div>
+                                <div class="p-1.5 font-medium text-on-surface">18</div>
+                                <div class="p-1.5 font-medium text-on-surface">19</div>
+
+                                <!-- Week 4 (EMI Day Highlighted) -->
+                                <div class="p-1.5 font-medium text-on-surface">20</div>
+                                <div class="p-1.5 font-medium text-on-surface">21</div>
+                                <div class="p-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full font-bold relative group/date cursor-pointer flex items-center justify-center">
+                                    22
+                                    <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/date:block bg-premium-navy text-[10px] text-on-primary px-2 py-1 rounded shadow-lg whitespace-nowrap z-20">EMI Due: ₹12,450</span>
+                                </div>
+                                <div class="p-1.5 font-medium text-on-surface">23</div>
+                                <div class="p-1.5 font-medium text-on-surface">24</div>
+                                <div class="p-1.5 font-medium text-on-surface">25</div>
+                                <div class="p-1.5 font-medium text-on-surface">26</div>
+
+                                <!-- Week 5 -->
+                                <div class="p-1.5 font-medium text-on-surface">27</div>
+                                <div class="p-1.5 font-medium text-on-surface">28</div>
+                                <div class="p-1.5 font-medium text-on-surface">29</div>
+                                <div class="p-1.5 font-medium text-on-surface">30</div>
+                                <div class="p-1.5 font-medium text-on-surface">31</div>
+                                <div class="p-1.5 text-secondary">1</div>
+                                <div class="p-1.5 text-secondary">2</div>
+                            </div>
+                        </div>
+
+                        <!-- Mandate & Payment Details (Below Calendar) -->
+                        <div class="grid grid-cols-1 gap-4">
+                            <!-- Next Installment -->
+                            <div class="p-4 bg-surface-container-low/60 rounded-lg border border-outline-variant">
+                                <span class="text-[10px] text-secondary uppercase tracking-wider block font-bold">Next EMI Due</span>
+                                <div class="flex justify-between items-center mt-1">
+                                    <span class="font-bold text-on-surface text-base">₹12,450.00</span>
+                                    <span class="text-xs text-secondary font-medium">Due Date: 22 July 2026</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Mandate Bank Info -->
+                            <div class="p-4 bg-surface-container-low/60 rounded-lg border border-outline-variant">
+                                <span class="text-[10px] text-secondary uppercase tracking-wider block font-bold">Auto-Debit Details</span>
+                                <div class="flex justify-between items-center mt-1">
+                                    <span class="font-semibold text-on-surface text-xs flex items-center gap-1.5">
+                                        <span class="material-symbols-outlined text-[16px] text-secondary">account_balance</span> HDFC Bank (xxxx 8920)
+                                    </span>
+                                    <span class="text-[10px] text-secondary">Ref: HD-EMI-83921</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Transfer Details Accordion -->
+                <details class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm group">
+                    <summary
+                        class="p-4 cursor-pointer font-label-md text-on-surface font-bold flex justify-between items-center list-none">
+                        Transfer Details
+                        <span
+                            class="material-symbols-outlined text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <div class="p-4 pt-0 border-t border-surface-variant/50 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-secondary">UTR Number</span>
+                            <span class="text-xs font-data-mono">Pending...</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-secondary">Settlement Mode</span>
+                            <span class="text-xs font-medium">IMPS</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-secondary">Processing Bank</span>
+                            <span class="text-xs font-medium">HDFC Bank</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-secondary">Account</span>
+                            <span class="text-xs font-data-mono">XXXX 4587</span>
+                        </div>
+                    </div>
+                </details>
+                <!-- Download Center -->
+                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm">
+                    <h3 class="font-label-md text-on-surface font-bold mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-tertiary">download_for_offline</span> Download Center
+                    </h3>
+                    <ul class="space-y-4">
+                        <!-- Welcome Letter & KFS -->
+                        <li class="flex items-center justify-between pb-3 border-b border-surface-variant/40">
+                            <div class="flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">Welcome Letter & KFS</p>
+                                    <p class="text-[10px] text-secondary">Key Fact Statement & summary</p>
+                                </div>
+                            </div>
+                            <a class="text-premium-navy hover:underline text-xs font-bold" href="#">PDF</a>
+                        </li>
+                        <!-- Loan Agreement -->
+                        <li class="flex items-center justify-between pb-3 border-b border-surface-variant/40">
+                            <div class="flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">Loan Agreement</p>
+                                    <p class="text-[10px] text-secondary">Signed contract document</p>
+                                </div>
+                            </div>
+                            <a class="text-premium-navy hover:underline text-xs font-bold" href="#">PDF</a>
+                        </li>
+                        <!-- Sanction Letter -->
+                        <li class="flex items-center justify-between pb-3 border-b border-surface-variant/40">
+                            <div class="flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">Sanction Letter</p>
+                                    <p class="text-[10px] text-secondary">Limit approval terms</p>
+                                </div>
+                            </div>
+                            <a class="text-premium-navy hover:underline text-xs font-bold" href="#">PDF</a>
+                        </li>
+                        <!-- Interest Certificate -->
+                        <li class="flex items-center justify-between pb-3 border-b border-surface-variant/40">
+                            <div class="flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">Interest Certificate</p>
+                                    <p class="text-[10px] text-secondary">FY 2026-27 tax purposes</p>
+                                </div>
+                            </div>
+                            <a class="text-premium-navy hover:underline text-xs font-bold" href="#">PDF</a>
+                        </li>
+
+                        <!-- No Objection Certificate (NOC) -->
+                        <li class="flex items-center justify-between opacity-50">
+                            <div class="flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-secondary text-sm">lock</span>
+                                <div>
+                                    <p class="text-xs font-bold text-on-surface">No Objection Cert. (NOC)</p>
+                                    <p class="text-[10px] text-secondary">Available after full foreclosure</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-secondary flex items-center"><span class="material-symbols-outlined text-[16px]">lock</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+    <script>
+        // Sidebar Toggle Logic
+        const sidebar = document.getElementById('main-sidebar');
+        const mainContent = document.getElementById('main-content');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+
+        if (sidebar && sidebarToggle && mainContent) {
+
+        }
+
+        // Profile Dropdown Handler
+        const profileTrigger = document.querySelector('.js-profile-trigger');
+        const profileDropdown = document.querySelector('.js-profile-dropdown');
+        if (profileTrigger && profileDropdown) {
+            profileTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileDropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (e) => {
+                if (!profileDropdown.contains(e.target) && !profileTrigger.contains(e.target)) {
+                    profileDropdown.classList.add('hidden');
+                }
+            });
+        }
+
+        // Notifications Dropdown Handler
+        const notifTrigger = document.querySelector('.js-notification-trigger');
+        const notifDropdown = document.querySelector('.js-notification-dropdown');
+        if (notifTrigger && notifDropdown) {
+            notifTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notifDropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target) && !notifTrigger.contains(e.target)) {
+                    notifDropdown.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+    <script src="../global-search.js"></script>
+    <script src="../sidebar.js"></script>
+</body>
+</html>

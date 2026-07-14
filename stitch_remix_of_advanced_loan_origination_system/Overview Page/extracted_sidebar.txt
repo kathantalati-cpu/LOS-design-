@@ -1,0 +1,63 @@
+﻿<!-- SideNavBar -->
+    <nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low shadow-xl flex flex-col py-6 z-50 transition-all-smooth"
+        id="main-sidebar">
+        <div class="sidebar-header px-6 mb-8 flex items-center justify-between h-14 transition-all-smooth" id="sidebar-header">
+            <img alt="Del Capital" class="h-10 w-auto sidebar-logo-full transition-all-smooth"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrmf5z-to1BW3DzX3GOXFFDMKdJyH0wiH7bOCX0_WQd5C6DK25SSIIDgFkTxXRDGWI4G9hMk5XYSWsmusQL99viTG8RjBa7lMWT9OFeIWW-K8isZMMn3jU_4KrtrPvvrKsXK-rFcpRMh7jkt5SQInZNjAJFJcpLJrqk-IR6KtNnqWd2BLScPAcv7KLJ-AmPyehA-1DPCKV1zHY6ZGgZGvWm3G0p8z7s7hMktjH5y8sNfdP3raImiTLdrVQu3jmqF4j5Po" />
+            <img alt="Del Capital" class="sidebar-logo-compact hidden h-10 w-auto transition-all-smooth"
+                src="https://img.sanishtech.com/u/5d6b6cd653abd8cf528e0a292e876e0a.png" />
+            <button
+                class="p-1 rounded-md hover:bg-primary/10 text-secondary transition-all-smooth press-ack flex-shrink-0 outline-none focus:outline-none border-0"
+                id="sidebar-toggle"><span class="material-symbols-outlined">chevron_left</span></button>
+        </div>
+        <div class="flex-1 flex flex-col gap-2 px-4 overflow-y-auto overflow-x-hidden">
+            <a class="nav-active rounded-lg px-4 py-3 flex items-center gap-4 transition-colors press-ack nav-item"
+                data-tooltip="Overview" href="#">
+                <span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Overview</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="My Loan" href="#">
+                <span class="material-symbols-outlined shrink-0"
+                    data-icon="account_balance_wallet">account_balance_wallet</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">My Loan</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Documents" href="#">
+                <span class="material-symbols-outlined shrink-0" data-icon="description">description</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Documents</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Profile" href="#">
+                <span class="material-symbols-outlined shrink-0" data-icon="person">person</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Profile</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Support" href="#">
+                <span class="material-symbols-outlined shrink-0" data-icon="support_agent">support_agent</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Support</span>
+            </a>
+        </div>
+        <div class="px-4 mt-auto flex flex-col gap-4">
+            <button
+                class="w-full del-ai-glass text-white font-label-md text-label-md py-3 rounded-lg transition-colors press-ack flex items-center justify-center gap-2 nav-item"
+                data-tooltip="Contact Me">
+                <span class="material-symbols-outlined sidebar-logo-compact hidden">mail</span>
+                <span class="sidebar-text whitespace-nowrap">Contact Me</span>
+            </button>
+            <div class="flex flex-col gap-2 border-t border-surface-variant pt-4 w-full">
+                <a class="text-secondary hover:text-primary flex items-center gap-4 font-label-md text-label-md transition-colors px-2 py-2 rounded-lg hover:bg-surface-variant/50 group press-ack nav-item"
+                    data-tooltip="Need Help?" href="#">
+                    <span class="material-symbols-outlined text-[18px] shrink-0"
+                        data-icon="help_outline">help_outline</span>
+                    <span class="sidebar-text whitespace-nowrap">Need Help?</span>
+                </a>
+                <a class="text-secondary hover:text-primary flex items-center gap-4 font-label-md text-label-md transition-colors px-2 py-2 rounded-lg hover:bg-surface-variant/50 group press-ack nav-item"
+                    data-tooltip="Talk to Manager" href="#">
+                    <span class="material-symbols-outlined text-[18px] shrink-0" data-icon="person">person</span>
+                    <span class="sidebar-text whitespace-nowrap overflow-hidden text-ellipsis">Talk to your Relationship
+                        Manager</span>
+                </a>
+            </div>
+        </div>
+    </nav>

@@ -1,0 +1,471 @@
+/* ── Sidebar: pre-collapsed state set synchronously on <html> before paint ─ */
+/* Applied by inline script reading localStorage; removed by sidebar.js      */
+html.sidebar-pre-collapsed #main-sidebar {
+  width: 80px !important;
+}
+html.sidebar-pre-collapsed #main-sidebar .sidebar-text,
+html.sidebar-pre-collapsed #main-sidebar .sidebar-logo-full {
+  opacity: 0;
+  width: 0;
+  display: none;
+}
+html.sidebar-pre-collapsed #main-sidebar .sidebar-logo-compact {
+  display: block !important;
+  opacity: 1 !important;
+}
+html.sidebar-pre-collapsed #main-sidebar #sidebar-toggle {
+  transform: rotate(180deg);
+}
+html.sidebar-pre-collapsed #main-sidebar .nav-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}
+html.sidebar-pre-collapsed #main-content {
+  margin-left: 80px !important;
+}
+
+/* ── Custom CSS Logo in sidebar ── */
+.logo-container {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.logo-container .line {
+  position: absolute;
+  background: #e53935;
+}
+.logo-container .line.left {
+  left: 8px;
+  top: 8px;
+  width: 3px;
+  height: 42px;
+}
+.logo-container .line.top {
+  left: 8px;
+  top: 8px;
+  width: 40px;
+  height: 3px;
+}
+.logo-container .line.middle {
+  left: 8px;
+  top: 27px;
+  width: 22px;
+  height: 3px;
+}
+.logo-container .line.bottom {
+  left: 8px;
+  top: 47px;
+  width: 40px;
+  height: 3px;
+}
+.logo-container .line.right {
+  left: 45px;
+  top: 27px;
+  width: 3px;
+  height: 23px;
+}
+
+
+/* ── Sidebar no-transition: suppresses animation on initial load ─────────── */
+.sidebar-no-transition,
+.sidebar-no-transition * {
+  transition: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Del Capital – Standardised Header + Global Search Styles
+   Applies uniformly to every page in the LOS Design system.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. STANDARDISED HEADER SHELL ──────────────────────────────────────── */
+
+.std-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 28px;
+  background: rgba(247, 249, 252, 0.38);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+  border-bottom: 1px solid rgba(200, 214, 230, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 2px 16px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.25s, background 0.25s;
+}
+
+/* ── 2. LEFT ZONE: Page Title ─────────────────────────────────────────── */
+
+.std-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 200px;
+}
+
+.std-page-icon {
+  font-size: 22px;
+  color: #1B2A4A;          /* premium-navy */
+  background: rgba(27,42,74,0.08);
+  border-radius: 8px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.std-page-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1c1e;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+
+/* ── 3. CENTER ZONE: Global Search ────────────────────────────────────── */
+
+.std-header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+/* ── 4. RIGHT ZONE: Actions ───────────────────────────────────────────── */
+
+.std-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 200px;
+  justify-content: flex-end;
+}
+
+/* Icon button (notification bell) */
+.std-icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #e8edf2;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.std-icon-btn:hover {
+  background: #f0f4f8;
+  border-color: #c9d1da;
+  color: #1B2A4A;
+}
+
+.std-icon-btn .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* Notification red dot */
+.std-notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+
+/* Profile pill */
+.std-profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid #e8edf2;
+  background: #f9fafb;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.std-profile-pill:hover {
+  background: #f0f4f8;
+  border-color: #1B2A4A;
+}
+
+.std-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid #e8edf2;
+  flex-shrink: 0;
+}
+
+.std-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.std-profile-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1c1e;
+  white-space: nowrap;
+}
+
+.std-chevron {
+  font-size: 16px !important;
+  color: #9ca3af;
+  transition: color 0.15s;
+}
+
+/* Shared dropdown shell */
+.std-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #fff;
+  border: 1.5px solid #e8edf2;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+  z-index: 9999;
+  overflow: hidden;
+  animation: std-dropdown-in 0.15s ease;
+}
+
+.std-dropdown.hidden {
+  display: none;
+}
+
+@keyframes std-dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Dropdown item */
+.std-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: #4b5563;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+  cursor: pointer;
+}
+
+.std-dd-item:hover {
+  background: rgba(27,42,74,0.05);
+  color: #1B2A4A;
+}
+
+.std-dd-danger {
+  color: #dc2626;
+}
+
+.std-dd-danger:hover {
+  background: rgba(220,38,38,0.08);
+  color: #dc2626;
+}
+
+/* ── 5. GLOBAL SEARCH BAR ──────────────────────────────────────────────── */
+
+#gs-bar {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-width: 220px;
+}
+
+#gs-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 60px 0 40px;
+  border-radius: 10px;
+  border: 1.5px solid #e0e7ef;
+  background: #f8fafc;
+  color: #1a1c1e;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+#gs-input::placeholder {
+  color: #adb5bd;
+}
+
+#gs-input:focus {
+  background: #fff;
+  border-color: #1B2A4A;
+  box-shadow: 0 0 0 3px rgba(27,42,74,0.10);
+}
+
+#gs-bar .gs-icon-left {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #9ca3af;
+  pointer-events: none;
+  user-select: none;
+}
+
+#gs-bar .gs-kbd {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  color: #adb5bd;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 2px 6px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ── 6. SEARCH DROPDOWN ───────────────────────────────────────────────── */
+
+#gs-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100%, 360px);
+  background: #fff;
+  border: 1.5px solid #e0e7ef;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+  z-index: 9999;
+  overflow: hidden;
+}
+
+#gs-dropdown.gs-hidden {
+  display: none;
+}
+
+.gs-section {
+  padding: 6px 0;
+}
+
+.gs-section + .gs-section {
+  border-top: 1px solid #f1f5f9;
+}
+
+.gs-section-label {
+  padding: 6px 14px 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.gs-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: background 0.12s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.gs-row:hover {
+  background: rgba(27,42,74,0.05);
+}
+
+.gs-row-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #6b7280;
+}
+
+.gs-page-row .gs-row-icon {
+  background: rgba(27,42,74,0.10);
+  color: #1B2A4A;
+}
+
+.gs-row-icon .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.gs-row-text {
+  flex: 1;
+  font-size: 12.5px;
+  color: #1a1c1e;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-row-arrow {
+  font-size: 15px;
+  color: #9ca3af;
+}
+
+.gs-empty {
+  padding: 18px 14px;
+  font-size: 12.5px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+mark.gs-mark {
+  background: rgba(27,42,74,0.12);
+  color: #1B2A4A;
+  font-weight: 700;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ── 7. FLASH HIGHLIGHT ────────────────────────────────────────────────── */
+
+.gs-flash {
+  outline: 2px solid #1B2A4A !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+  animation: gs-flash-anim 1.8s ease forwards;
+}
+
+@keyframes gs-flash-anim {
+  0%   { background-color: rgba(27,42,74,0.15); }
+  100% { background-color: transparent; }
+}

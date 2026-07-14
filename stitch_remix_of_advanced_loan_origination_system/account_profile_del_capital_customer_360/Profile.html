@@ -1,0 +1,1013 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - Del Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "primary": "#ba0013",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "on-secondary-fixed": "#141b2b",
+                        "on-primary-fixed": "#410002",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-variant": "#dce2f3",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ffdad6",
+                        "primary-container": "#e31e24",
+                        "error": "#C4442B",
+                        "inverse-primary": "#ffb4ab",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#c00014",
+                        "on-surface-variant": "#5d3f3c",
+                        "secondary-fixed": "#dce2f7",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-container": "#E5DED6",
+                        "secondary-container": "#DCE3EE",
+                        "surface-dim": "#d3daea",
+                        "secondary": "#3D4A5C",
+                        "outline": "#A69B8D",
+                        "on-surface": "#151c27",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface-container-highest": "#dce2f3",
+                        "on-secondary-container": "#5c6274",
+                        "surface": "#F7F5F0",
+                        "on-secondary-fixed-variant": "#2C3A52",
+                        "tertiary": "#006848",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-error": "#ffffff",
+                        "on-background": "#151c27",
+                        "on-primary-fixed-variant": "#93000d",
+                        "surface-container-low": "#EEE9E3",
+                        "inverse-surface": "#2a313d",
+                        "on-tertiary": "#ffffff",
+                        "background": "#F7F5F0",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#eefff3",
+                        "on-primary-container": "#fffafa",
+                        "on-tertiary-fixed": "#002114",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "surface-bright": "#F7F5F0",
+                        "outline-variant": "#E5DFD3",
+                        "tertiary-container": "#00845c",
+                        "achievement-gold": "#C9A227",
+                        "achievement-gold-container": "#F5EBC7",
+                        "premium-navy": "#1B2A4A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "margin-mobile": "1rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1.5rem",
+                        "container-max": "1440px",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid #E5DFD3;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .focus-glow:focus-within {
+            box-shadow: 0px 4px 12px rgba(227, 30, 36, 0.08);
+            border-color: #e31e24;
+        }
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Sidebar Collapse Styles */
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .sidebar-logo-full {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-logo-compact {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .sidebar-collapsed #sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-collapsed .nav-item .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .main-collapsed {
+            margin-left: 80px !important;
+        }
+
+        /* Tooltip styles */
+        .nav-item {
+            position: relative;
+        }
+
+        .sidebar-collapsed .nav-item:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 10px;
+            background-color: var(--tw-colors-inverse-surface);
+            color: var(--tw-colors-inverse-on-surface);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        /* Active nav item â€” glass morphism in the brand red.
+           The mark stays; the fill becomes frosted glass instead of a flat block. */
+        .nav-active {
+            background: rgba(186, 0, 19, 0.08);
+            border: 1px solid rgba(186, 0, 19, 0.15);
+            color: #ba0013 !important;
+            font-weight: 600;
+        }
+
+        .nav-active .material-symbols-outlined {
+            color: #ba0013 !important;
+        }
+
+        /* Del AI floating button â€” teal glass morphism, deliberately not the brand red,
+           so it reads as "assistant" rather than "navigation/loan action" */
+        .del-ai-glass {
+            background: linear-gradient(135deg, rgba(0, 132, 92, 0.75), rgba(0, 104, 72, 0.6));
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 104, 72, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .del-ai-glass:hover {
+            box-shadow: 0 12px 32px rgba(0, 104, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+    
+        .sidebar-collapsed .sidebar-header {
+            padding-left: 0;
+            padding-right: 0;
+            flex-direction: column;
+            justify-content: center;
+            height: auto;
+            gap: 12px;
+        }
+    </style>
+    <link rel="stylesheet" href="../global-search.css" />
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex relative overflow-x-hidden">
+    <!-- Sidebar init: synchronous, no-flash collapsed state restore -->
+    <script>
+        (function () {
+            if (localStorage.getItem('del-sidebar-collapsed') === '1') {
+                document.documentElement.classList.add('sidebar-pre-collapsed');
+            }
+        })();
+    </script>
+    <!-- SideNavBar -->
+    <nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low shadow-xl flex flex-col py-6 z-50 transition-all-smooth"
+        id="main-sidebar">
+        <div class="sidebar-header px-6 mb-8 flex items-center justify-between h-14 transition-all-smooth" id="sidebar-header">
+            <img alt="Del Capital" class="h-10 w-auto sidebar-logo-full transition-all-smooth"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrmf5z-to1BW3DzX3GOXFFDMKdJyH0wiH7bOCX0_WQd5C6DK25SSIIDgFkTxXRDGWI4G9hMk5XYSWsmusQL99viTG8RjBa7lMWT9OFeIWW-K8isZMMn3jU_4KrtrPvvrKsXK-rFcpRMh7jkt5SQInZNjAJFJcpLJrqk-IR6KtNnqWd2BLScPAcv7KLJ-AmPyehA-1DPCKV1zHY6ZGgZGvWm3G0p8z7s7hMktjH5y8sNfdP3raImiTLdrVQu3jmqF4j5Po" />
+                        <div class="logo-container sidebar-logo-compact hidden transition-all-smooth">
+                <div class="line left"></div>
+                <div class="line top"></div>
+                <div class="line middle"></div>
+                <div class="line bottom"></div>
+                <div class="line right"></div>
+            </div>
+            <button
+                class="p-1 rounded-md hover:bg-primary/10 text-secondary transition-all-smooth press-ack flex-shrink-0 outline-none focus:outline-none border-0"
+                id="sidebar-toggle"><span class="material-symbols-outlined">chevron_left</span></button>
+        </div>
+        <div class="flex-1 flex flex-col gap-2 px-4 overflow-y-auto overflow-x-hidden">
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Overview" href="../Overview%20Page/Overview.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Overview</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="My Loan" href="../del_capital_live_transfer_control_center/Loan.html">
+                <span class="material-symbols-outlined shrink-0"
+                    data-icon="account_balance_wallet">account_balance_wallet</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">My Loan</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Documents" href="../del_capital_ai_powered_document_management/Document.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="description">description</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Documents</span>
+            </a>
+            <a class="nav-active rounded-lg px-4 py-3 flex items-center gap-4 transition-colors press-ack nav-item" data-tooltip="Profile" href="../account_profile_del_capital_customer_360/Profile.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="person">person</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Profile</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Actions" href="../Overview%20Page/QuickActions.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="flash_on">flash_on</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Actions</span>
+            </a>
+            <a class="text-secondary hover:text-primary px-4 py-3 flex items-center gap-4 transition-colors hover:bg-[#1B2A4A]/5 rounded-lg group press-ack nav-item"
+                data-tooltip="Support" href="../del_capital_journey_aware_support_hub/Support.html">
+                <span class="material-symbols-outlined shrink-0" data-icon="support_agent">support_agent</span>
+                <span class="font-label-md text-label-md sidebar-text whitespace-nowrap">Support</span>
+            </a>
+        </div>
+        <div class="px-4 mt-auto flex flex-col gap-4">
+            <div class="flex flex-col gap-2 border-t border-surface-variant pt-4 w-full">
+                <a class="text-secondary hover:text-primary flex items-center gap-4 font-label-md text-label-md transition-colors px-2 py-2 rounded-lg hover:bg-surface-variant/50 group press-ack nav-item"
+                    data-tooltip="RBI Compliances" href="../del_capital_rbi_compliance/Compliance.html">
+                    <span class="material-symbols-outlined text-[18px] shrink-0"
+                        data-icon="policy">policy</span>
+                    <span class="sidebar-text whitespace-nowrap">RBI Compliances</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <main class="flex-1 ml-[260px] flex flex-col min-h-screen relative pb-20 transition-all-smooth" id="main-content">
+        <!-- TopNavBar -->
+                <!-- STANDARDISED HEADER: [Page Title] | [Search] | [Actions] -->
+        <header class="std-header">
+
+            <!-- LEFT: Page Title -->
+            <div class="std-header-left">
+                <span class="material-symbols-outlined std-page-icon">person</span>
+                <h1 class="std-page-title">My Profile</h1>
+            </div>
+
+            <!-- CENTER: Global Search -->
+            <div class="std-header-center">
+                <div id="gs-bar">
+                    <span class="material-symbols-outlined gs-icon-left">search</span>
+                    <input id="gs-input" type="text" placeholder="Search anything... (Ctrl+K)" autocomplete="off" spellcheck="false" />
+                    <span class="gs-kbd">Ctrl+K</span>
+                    <div id="gs-dropdown" class="gs-hidden"></div>
+                </div>
+            </div>
+
+                <!-- RIGHT ZONE: Notifications + Profile -->
+                <div class="std-header-right">
+                    <!-- Notification Bell -->
+                    <div class="relative">
+                        <button class="js-notification-trigger std-icon-btn" aria-label="Notifications">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="std-notif-dot"></span>
+                        </button>
+                        <div class="js-notification-dropdown std-dropdown w-80 hidden">
+                            <div class="px-4 py-2.5 border-b border-surface-variant flex justify-between items-center">
+                                <span class="font-bold text-sm text-on-surface">Notifications</span>
+                                <span class="text-xs text-primary font-semibold cursor-pointer hover:underline">Mark all read</span>
+                            </div>
+                            <div class="max-h-64 overflow-y-auto divide-y divide-surface-variant/50">
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold text-on-surface">Disbursement Processing</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Your loan is currently at the RBI Settlement stage.</p>
+                                        <p class="text-[10px] text-outline mt-1">2 mins ago</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold text-on-surface">Document Verified</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Sanction letter has been verified successfully.</p>
+                                        <p class="text-[10px] text-outline mt-1">1 hour ago</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-surface-variant/20 transition-colors flex gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-transparent mt-1.5 shrink-0"></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs text-on-surface">Welcome to Del Capital</p>
+                                        <p class="text-[11px] text-secondary mt-0.5">Your customer origin portal setup is complete.</p>
+                                        <p class="text-[10px] text-outline mt-1">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 border-t border-surface-variant text-center">
+                                <a href="#" class="text-xs text-primary font-bold hover:underline">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Profile Pill -->
+                    <div class="relative">
+                        <div class="js-profile-trigger std-profile-pill group" role="button" tabindex="0">
+                            <div class="std-avatar">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2xeJ8KplaYeiTWgqFAAxiV3TeAlSAVSJXsPuj4PuF7GW4p-iX9X2v7pq4kxnjThFDg-FMgef6sq2RkZ94a0D9AYCtuZjhuw2m4odEg5Oq8cUN2N39PLze6azTJmbuyJPoG4azpsqy2fdtskYTtOqmdWG2yOT4Q6Sg1e3n-i9xBUrAoZmA44QDoUMOKkiNgbbeFukd_yBECmZsI4WtNjOG9hJ1-p9cIcmIMh15BSXtHnOLW6Dkl_eufw" alt="Kathan Talati" />
+                            </div>
+                            <span class="std-profile-name">Kathan T.</span>
+                            <span class="material-symbols-outlined std-chevron group-hover:text-primary">expand_more</span>
+                        </div>
+                        <div class="js-profile-dropdown std-dropdown w-48 hidden">
+                            <a href="../account_profile_del_capital_customer_360/Profile.html" class="std-dd-item">
+                                <span class="material-symbols-outlined text-[18px]">edit</span> Edit Profile
+                            </a>
+                            <a href="../del_capital_journey_aware_support_hub/Support.html" class="std-dd-item">
+                                <span class="material-symbols-outlined text-[18px]">help_outline</span> Need Help?
+                            </a>
+                            <div class="border-t border-surface-variant my-1"></div>
+                            <a href="#" class="std-dd-item std-dd-danger">
+                                <span class="material-symbols-outlined text-[18px]">logout</span> Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>        </header>
+<div class="p-gutter max-w-container-max mx-auto space-y-stack-lg">
+<!-- User Header Bento -->
+<section class="glass-card rounded-xl p-8 flex flex-col md:flex-row items-center md:items-start gap-8 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-64 h-full bg-gradient-to-l from-surface-container-low to-transparent opacity-50 pointer-events-none"></div>
+<div class="relative">
+<img class="w-32 h-32 rounded-full object-cover border-4 border-surface-container-lowest shadow-sm z-10 relative" data-alt="A professional headshot portrait of a young Indian male named Kathan Talati. He is wearing business casual attire, smiling slightly against a clean, light gray background. High-fidelity, corporate FinTech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2xeJ8KplaYeiTWgqFAAxiV3TeAlSAVSJXsPuj4PuF7GW4p-iX9X2v7pq4kxnjThFDg-FMgef6sq2RkZ94a0D9AYCtuZjhuw2m4odEg5Oq8cUN2N39PLze6azTJmbuyJPoG4azpsqy2fdtskYTtOqmdWG2yOT4Q6Sg1e3n-i9xBUrAoZmA44QDoUMOKkiNgbbeFukd_yBECmZsI4WtNjOG9hJ1-p9cIcmIMh15BSXtHnOLW6Dkl_eufw"/>
+<button class="absolute bottom-0 right-0 w-10 h-10 rounded-full bg-surface-container-lowest border border-surface-variant shadow-sm flex items-center justify-center text-on-surface hover:text-primary-container transition-colors z-20">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<div class="flex-1 text-center md:text-left z-10">
+<div class="flex flex-col md:flex-row md:items-center gap-3 mb-2">
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Kathan Talati</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-tertiary-container text-on-tertiary border border-tertiary">
+<span class="w-1.5 h-1.5 bg-surface-container-lowest rounded-full mr-1.5"></span>
+                            Active Applicant
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-secondary mb-4">Application ID: DEL-20260701-0001</p>
+<p class="font-body-lg text-body-lg text-on-surface max-w-2xl">Manage your personal information, security preferences, and view the status of your KYC documents required for your ongoing Personal Loan application.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"><div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant"><div class="flex justify-between items-center mb-2"><span class="font-label-md text-secondary">Application Status</span><span class="px-2 py-0.5 bg-tertiary-container text-on-tertiary rounded-full text-[10px] font-bold">UNDER REVIEW</span></div><div class="flex items-center gap-4"><div class="flex-1"><div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden"><div class="h-full bg-premium-navy w-[82%]"></div></div><p class="text-[10px] mt-1 text-secondary">82% Progress</p></div><div class="text-right"><p class="text-[10px] text-secondary">Est. Approval</p><p class="font-bold text-on-surface">Today, 4:30 PM</p></div></div></div><div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant"><div class="flex justify-between items-center mb-2"><span class="font-label-md text-secondary">Profile Completion</span><span class="font-bold text-primary">60%</span></div><div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden mb-2"><div class="h-full bg-tertiary w-[60%]"></div></div><div class="flex justify-between items-center"><p class="text-[10px] text-secondary">Missing: Employment Details</p><button class="text-primary font-bold text-[10px] hover:underline">Complete Now</button></div></div></div></div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Main Details Column -->
+<div class="lg:col-span-2 space-y-stack-lg">
+<!-- Personal Information -->
+<section class="glass-card rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">person</span>
+                                Personal Information
+                            </h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="focus-glow rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 transition-all">
+<label class="block font-label-md text-label-md text-secondary mb-1">Full Name (As per PAN)</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface cursor-default" readonly="" type="text" value="Kathan Talati"/>
+</div>
+<div class="focus-glow rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 transition-all">
+<label class="block font-label-md text-label-md text-secondary mb-1">Date of Birth</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface cursor-default" readonly="" type="text" value="14 Aug 1992"/>
+</div>
+<div class="focus-glow rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 transition-all">
+<label class="block font-label-md text-label-md text-secondary mb-1">Email Address</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface cursor-default" readonly="" type="email" value="kathan.t@example.com"/>
+</div>
+<div class="focus-glow rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 transition-all">
+<label class="block font-label-md text-label-md text-secondary mb-1">Phone Number</label>
+<div class="flex items-center">
+<span class="font-body-lg text-body-lg text-on-surface mr-2">+91</span>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface cursor-default" readonly="" type="text" value="98765 43210"/>
+</div>
+</div>
+<div class="focus-glow rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 transition-all md:col-span-2">
+<label class="block font-label-md text-label-md text-secondary mb-1">Permanent Address</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface cursor-default" readonly="" type="text" value="A-402, Skyline Apartments, Andheri West, Mumbai, Maharashtra 400053"/>
+</div>
+</div>
+</section>
+<!-- Bank Details -->
+<section class="glass-card rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">account_balance</span>
+                                Disbursal Bank Details
+                            </h3>
+<button class="text-primary-container hover:text-primary font-label-md text-label-md font-semibold transition-colors">
+                                Request Change
+                            </button>
+</div>
+<div class="bg-surface border border-surface-variant rounded-lg p-5 flex items-start gap-4">
+<div class="w-12 h-12 bg-surface-container-lowest rounded-lg border border-surface-variant flex items-center justify-center shadow-sm shrink-0">
+<span class="font-headline-md text-headline-md font-bold text-blue-800">H</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface mb-1">HDFC Bank</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-8 mt-3">
+<div>
+<p class="font-label-md text-label-md text-secondary">Account Number</p>
+<p class="font-data-mono text-data-mono text-on-surface">XXXX XXXX 4587</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary">IFSC Code</p>
+<p class="font-data-mono text-data-mono text-on-surface">HDFC0001234</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary">Account Type</p>
+<p class="font-body-md text-body-md text-on-surface">Savings</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary">Verification Status</p>
+<p class="font-body-md text-body-md text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Verified
+                                        </p>
+</div>
+<div><p class="font-label-md text-label-md text-secondary">Penny Drop</p><p class="font-body-md text-body-md text-tertiary font-semibold">Verified</p></div><div><p class="font-label-md text-label-md text-secondary">Holder Match</p><p class="font-body-md text-body-md text-tertiary font-semibold">100% Match</p></div></div>
+</div>
+</div>
+</section>
+<section class="glass-card rounded-xl p-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Left Column: Consents -->
+        <div>
+            <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 mb-6">
+                <span class="material-symbols-outlined text-secondary">policy</span> Consent Management
+            </h3>
+            <div class="space-y-4">
+                <!-- Consent 1 -->
+                <div class="flex items-start justify-between pb-3 border-b border-surface-variant/40">
+                    <div class="flex-1 pr-4">
+                        <p class="font-label-md font-semibold text-on-surface">Credit Bureau Access</p>
+                        <p class="text-[10px] text-secondary mt-0.5">CIBIL/Experian credit score query for ongoing underwriting</p>
+                        <p class="text-[9px] text-secondary mt-1">Signed: 02 July 2026</p>
+                    </div>
+                    <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded uppercase">Active</span>
+                </div>
+                <!-- Consent 2 -->
+                <div class="flex items-start justify-between pb-3 border-b border-surface-variant/40">
+                    <div class="flex-1 pr-4">
+                        <p class="font-label-md font-semibold text-on-surface">CKYC Registry Search</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Central KYC Registry database query and address sync</p>
+                        <p class="text-[9px] text-secondary mt-1">Signed: 02 July 2026</p>
+                    </div>
+                    <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded uppercase">Active</span>
+                </div>
+                <!-- Consent 3 -->
+                <div class="flex items-start justify-between pb-3 border-b border-surface-variant/40">
+                    <div class="flex-1 pr-4">
+                        <p class="font-label-md font-semibold text-on-surface">Account Aggregator Data</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Bank statements fetch permissions via Finvu AA network</p>
+                        <p class="text-[9px] text-secondary mt-1">Expires: 02 July 2027</p>
+                    </div>
+                    <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded uppercase">Active</span>
+                </div>
+                <!-- Consent 4 -->
+                <div class="flex items-start justify-between pb-3 border-b border-surface-variant/40">
+                    <div class="flex-1 pr-4">
+                        <p class="font-label-md font-semibold text-on-surface">Employment Verification Consent</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Automated payroll check authorization (EPFO/Perfios)</p>
+                        <p class="text-[9px] text-secondary mt-1">Signed: 03 July 2026</p>
+                    </div>
+                    <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded uppercase">Active</span>
+                </div>
+                <!-- Consent 5 -->
+                <div class="flex items-start justify-between pb-3 border-b border-surface-variant/40">
+                    <div class="flex-1 pr-4">
+                        <p class="font-label-md font-semibold text-on-surface">NESL Registry e-Storage</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Digital record repository under National E-Governance Services</p>
+                        <p class="text-[9px] text-secondary mt-1">Signed: 03 July 2026</p>
+                    </div>
+                    <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded uppercase">Active</span>
+                </div>
+                <!-- Consent 6 -->
+                <div class="flex items-start justify-between">
+                    <div class="flex-1 pr-4">
+                        <p class="font-label-md font-semibold text-on-surface">Co-Lending Disclosures</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Data sharing authorization with associated banking partners</p>
+                        <p class="text-[9px] text-secondary mt-1">Signed: 02 July 2026</p>
+                    </div>
+                    <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded uppercase">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Preferences -->
+        <div>
+            <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 mb-6">
+                <span class="material-symbols-outlined text-secondary">notifications_active</span> Communication & Privacy
+            </h3>
+            <div class="space-y-4">
+                <!-- Preference 1 -->
+                <div class="flex items-center justify-between pb-3 border-b border-surface-variant/40 h-[61px]">
+                    <div>
+                        <p class="font-label-md font-semibold text-on-surface">WhatsApp Updates</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Status alerts, loan receipts, EMI reminders</p>
+                    </div>
+                    <div class="w-8 h-4 bg-tertiary rounded-full relative cursor-pointer">
+                        <div class="absolute right-0.5 top-0.5 w-3 h-3 bg-surface-container-lowest rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Preference 2 -->
+                <div class="flex items-center justify-between pb-3 border-b border-surface-variant/40 h-[61px]">
+                    <div>
+                        <p class="font-label-md font-semibold text-on-surface">Email Notifications</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Welcome kits, statement ledgers, tax certificates</p>
+                    </div>
+                    <div class="w-8 h-4 bg-tertiary rounded-full relative cursor-pointer">
+                        <div class="absolute right-0.5 top-0.5 w-3 h-3 bg-surface-container-lowest rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Preference 3 -->
+                <div class="flex items-center justify-between pb-3 border-b border-surface-variant/40 h-[61px]">
+                    <div>
+                        <p class="font-label-md font-semibold text-on-surface">SMS Alerts</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Critical transaction codes and security alerts</p>
+                    </div>
+                    <div class="w-8 h-4 bg-tertiary rounded-full relative cursor-pointer">
+                        <div class="absolute right-0.5 top-0.5 w-3 h-3 bg-surface-container-lowest rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Preference 4 -->
+                <div class="flex items-center justify-between pb-3 border-b border-surface-variant/40 h-[61px]">
+                    <div>
+                        <p class="font-label-md font-semibold text-on-surface">Direct Telemarketing</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Exclusive pre-approved top-ups and rewards calls</p>
+                    </div>
+                    <div class="w-8 h-4 bg-surface-container-high rounded-full relative cursor-pointer">
+                        <div class="absolute left-0.5 top-0.5 w-3 h-3 bg-surface-container-lowest rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Preference 5 -->
+                <div class="flex items-center justify-between pb-3 border-b border-surface-variant/40 h-[61px]">
+                    <div>
+                        <p class="font-label-md font-semibold text-on-surface">Usage Analytics Sharing</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Help improve portal experience and layouts</p>
+                    </div>
+                    <div class="w-8 h-4 bg-tertiary rounded-full relative cursor-pointer">
+                        <div class="absolute right-0.5 top-0.5 w-3 h-3 bg-surface-container-lowest rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Preference 6 -->
+                <div class="flex items-center justify-between h-[61px]">
+                    <div>
+                        <p class="font-label-md font-semibold text-on-surface">Third-Party Partner Opt-in</p>
+                        <p class="text-[10px] text-secondary mt-0.5">Receive relevant insurance and partner credit cards</p>
+                    </div>
+                    <div class="w-8 h-4 bg-surface-container-high rounded-full relative cursor-pointer">
+                        <div class="absolute left-0.5 top-0.5 w-3 h-3 bg-surface-container-lowest rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section></div>
+<!-- Secondary Sidebar Column -->
+<div class="space-y-stack-lg flex flex-col h-full"><section class="glass-card rounded-xl p-6"><h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-secondary">analytics</span> Customer ID: DEL-CUST-45892</h3><div class="grid grid-cols-2 gap-4 mb-6"><div class="p-3 bg-surface-container-low rounded-lg text-center"><p class="text-[10px] text-secondary uppercase">Health Score</p><p class="text-headline-md font-bold text-tertiary">98%</p><p class="text-[10px] text-secondary">Excellent</p></div><div class="p-3 bg-surface-container-low rounded-lg text-center"><p class="text-[10px] text-secondary uppercase">Security</p><p class="text-headline-md font-bold text-[#1B2A4A]">92/100</p><p class="text-[10px] text-secondary">Strong</p></div></div><div class="space-y-3"><p class="font-label-md text-secondary mb-2">Verification Trust</p><div class="flex flex-wrap gap-2"><span class="px-2 py-1 bg-tertiary-container/10 text-tertiary rounded border border-tertiary/20 text-[10px] flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">check_circle</span> Identity</span><span class="px-2 py-1 bg-tertiary-container/10 text-tertiary rounded border border-tertiary/20 text-[10px] flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">check_circle</span> Income</span><span class="px-2 py-1 bg-tertiary-container/10 text-tertiary rounded border border-tertiary/20 text-[10px] flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">check_circle</span> Bank</span><span class="px-2 py-1 bg-surface-container-high text-secondary rounded border border-outline-variant text-[10px] flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">pending</span> Employment</span></div></div></section>
+<section class="glass-card rounded-xl p-6 flex-1 flex flex-col">
+    <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary">verified_user</span> KYC & Profile Checklist
+        </h3>
+        <span class="font-label-md text-label-md text-tertiary bg-tertiary/10 px-2 py-0.5 rounded font-bold">60% DONE</span>
+    </div>
+    
+    <div class="space-y-4 flex-1">
+        <!-- PAN & Identity -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant">
+            <span class="material-symbols-outlined text-tertiary mt-0.5">check_circle</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">PAN & Identity Verification</p>
+                <p class="text-[10px] text-secondary">Verified on 02 July 2026</p>
+            </div>
+            <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-1.5 py-0.5 rounded uppercase">Verified</span>
+        </div>
+
+        <!-- Aadhaar / Address Proof -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant">
+            <span class="material-symbols-outlined text-tertiary mt-0.5">check_circle</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Aadhaar & Address Proof</p>
+                <p class="text-[10px] text-secondary">Verified on 02 July 2026</p>
+            </div>
+            <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-1.5 py-0.5 rounded uppercase">Verified</span>
+        </div>
+
+        <!-- Income Verification -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant">
+            <span class="material-symbols-outlined text-tertiary mt-0.5">check_circle</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Income Verification (Bank Stmt)</p>
+                <p class="text-[10px] text-secondary">Verified on 03 July 2026</p>
+            </div>
+            <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-1.5 py-0.5 rounded uppercase">Verified</span>
+        </div>
+
+        <!-- Credit Bureau Check -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant">
+            <span class="material-symbols-outlined text-tertiary mt-0.5">check_circle</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Credit Bureau Analysis</p>
+                <p class="text-[10px] text-secondary">Verified on 02 July 2026</p>
+            </div>
+            <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-1.5 py-0.5 rounded uppercase">Verified</span>
+        </div>
+
+        <!-- Geo-Tagging Verification -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant">
+            <span class="material-symbols-outlined text-tertiary mt-0.5">check_circle</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Geo-Tagging Address Check</p>
+                <p class="text-[10px] text-secondary">Field visit verified on 04 July 2026</p>
+            </div>
+            <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-1.5 py-0.5 rounded uppercase">Verified</span>
+        </div>
+
+        <!-- Reference Check -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant">
+            <span class="material-symbols-outlined text-tertiary mt-0.5">check_circle</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Reference Contacts Check</p>
+                <p class="text-[10px] text-secondary">Verified on 04 July 2026</p>
+            </div>
+            <span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-1.5 py-0.5 rounded uppercase">Verified</span>
+        </div>
+
+        <!-- Employment Details -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
+            <span class="material-symbols-outlined text-amber-500 mt-0.5">pending</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Employment Verification</p>
+                <p class="text-[10px] text-amber-600 font-medium mb-2">Verification in progress</p>
+                <button class="js-verify-emp px-3 py-1 bg-amber-500 text-white text-[10px] font-bold rounded hover:bg-amber-600 transition-colors press-ack">Verify Now</button>
+            </div>
+            <span class="text-[10px] font-bold text-amber-600 bg-amber-500/10 px-1.5 py-0.5 rounded uppercase">Pending</span>
+        </div>
+
+        <!-- E-Mandate (Autopay) -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-primary/5 border border-primary/20">
+            <span class="material-symbols-outlined text-primary mt-0.5">notifications_active</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">E-Mandate / Autopay Setup</p>
+                <p class="text-[10px] text-secondary mb-2">Automate your monthly EMIs</p>
+                <button class="js-setup-mandate px-3 py-1 bg-primary text-white text-[10px] font-bold rounded hover:bg-primary/95 transition-colors press-ack">Configure Autopay</button>
+            </div>
+        </div>
+
+        <!-- Nominee Registration -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant">
+            <span class="material-symbols-outlined text-secondary mt-0.5">add_circle</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Nominee Registration</p>
+                <p class="text-[10px] text-secondary mb-2">Add a nominee to your loan account (Optional)</p>
+                <button class="js-add-nominee px-3 py-1 border border-outline-variant text-on-surface hover:bg-surface-container-low text-[10px] font-bold rounded transition-colors press-ack">Add Nominee</button>
+            </div>
+        </div>
+
+        <!-- Loan Agreement e-Sign -->
+        <div class="flex items-start gap-3 p-3 rounded-lg bg-[#1B2A4A]/5 border border-[#1B2A4A]/20">
+            <span class="material-symbols-outlined text-[#1B2A4A] mt-0.5">draw</span>
+            <div class="flex-1">
+                <p class="font-label-md font-semibold text-on-surface">Loan Agreement e-Sign</p>
+                <p class="text-[10px] text-secondary mb-2">Digitally sign the agreement using Aadhaar-linked mobile OTP</p>
+                <button class="js-esign-agreement px-3 py-1 bg-[#1B2A4A] text-white text-[10px] font-bold rounded hover:bg-[#1B2A4A]/95 transition-colors press-ack">e-Sign Agreement</button>
+            </div>
+        </div>
+    </div>
+</section></div>
+</div>
+        </div>
+
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+
+
+
+
+
+
+
+        });
+    </script>
+    </html>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileTrigger = document.querySelector('.js-profile-trigger');
+            const profileDropdown = document.querySelector('.js-profile-dropdown');
+            if (profileTrigger && profileDropdown) {
+                profileTrigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    profileDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!profileDropdown.contains(e.target) && !profileTrigger.contains(e.target)) {
+                        profileDropdown.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const notifTrigger = document.querySelector('.js-notification-trigger');
+            const notifDropdown = document.querySelector('.js-notification-dropdown');
+            if (notifTrigger && notifDropdown) {
+                notifTrigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    notifDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!notifDropdown.contains(e.target) && !notifTrigger.contains(e.target)) {
+                        notifDropdown.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const verifyEmp = document.querySelector('.js-verify-emp');
+            const setupMandate = document.querySelector('.js-setup-mandate');
+            const addNominee = document.querySelector('.js-add-nominee');
+            
+            if (verifyEmp) {
+                verifyEmp.addEventListener('click', () => {
+                    alert('Initiating Employment Verification flow...');
+                });
+            }
+            if (setupMandate) {
+                setupMandate.addEventListener('click', () => {
+                    alert('Opening E-Mandate Autopay Setup portal...');
+                });
+            }
+            if (addNominee) {
+                addNominee.addEventListener('click', () => {
+                    alert('Opening Nominee Registration form...');
+                });
+            }
+        });
+    </script>
+    <script src="../global-search.js"></script>
+    <script src="../sidebar.js"></script>
+</body>
